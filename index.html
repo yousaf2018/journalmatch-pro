@@ -77,9 +77,6 @@ body{
   font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;
   background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
 }
-.brand span.credits{
-  font-size:.62rem;color:var(--muted);font-weight:500;white-space:nowrap;
-}
 .nav-tabs{
   display:inline-flex;background:var(--surface2);border:1px solid var(--line);
   border-radius:9px;padding:3px;gap:2px;
@@ -396,7 +393,6 @@ details.adv summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--m
         <div class="brand-icon">JM</div>
         <span>JournalMatch</span>
         <span class="tag">ZERO-APC · OA FEES · Q1–Q4</span>
-        <span class="credits">Prof. Chung-Der Hsiao · Chung Yuan Christian Univ. · Mahmood Yousaf (PhD Student)</span>
       </div>
       <nav class="nav-tabs" role="tablist" aria-label="Primary pages">
         <button id="navFinder" type="button" class="on" data-i18n="navFinder">期刊比對器</button>
@@ -2153,5 +2149,30 @@ function init(){
 }
 init();
 </script>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <p><strong>JournalMatch Pro</strong> — Zero-APC, OA Fees &amp; Q1–Q4 Journal Finder</p>
+    <div class="ack">
+      <h3>Acknowledgements</h3>
+      <p>This application was developed in the <strong>Laboratory of Professor Chung-Der Hsiao</strong>
+      (<a href="https://cdhsiao.weebly.com/pi-cv.html" target="_blank" rel="noopener">Professor CV</a>) in collaboration with
+      <strong>Chung Yuan Christian University, Taiwan 🇹🇼</strong>.</p>
+      <p>Special credit and sincere gratitude are extended to <strong>Professor Chung-Der Hsiao</strong>, who shared his extensive research experience in biology and multiple domains, providing invaluable guidance and supervision throughout the development of this application.</p>
+      <p>Collaboration: <strong>Mahmood Yousaf (PhD Student)</strong>.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.site-footer{
+  margin-top:40px;padding:30px 20px;border-top:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:.8rem;text-align:center
+}
+.site-footer a{color:var(--blue);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.ack{margin-top:12px;text-align:left;display:inline-block;max-width:720px}
+.ack h3{margin:0 0 8px;font-size:1rem;color:var(--ink)}
+.ack p{margin:4px 0;line-height:1.5}
+</style>
 </body>
 </html>
