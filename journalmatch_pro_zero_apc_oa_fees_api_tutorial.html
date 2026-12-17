@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="JournalMatch Pro — Free client-side tool to find Zero-APC and Open Access journals with live APC fees and Q1–Q4 quartile rankings. Combines OpenAlex, DOAJ, Europe PMC, and Crossref data. No server required.">
+<meta name="keywords" content="JournalMatch, zero APC journal finder, open access journals, APC fees, Q1 Q2 Q3 Q4 quartile, DOAJ, OpenAlex, journal matcher, academic publishing, free OA journals">
+<meta name="author" content="JournalMatch Pro">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://YOUR_USERNAME.github.io/journalmatch-pro/">
+<link rel="icon" href="data:,">
+<title>JournalMatch Pro — Zero-APC, OA Fees & Q1–Q4 Journal Finder</title>
+<meta property="og:title" content="JournalMatch Pro — Zero-APC, OA Fees & Q1–Q4 Journal Finder">
+<meta property="og:description" content="Find Zero-APC and Open Access journals with live APC fees and Q1–Q4 quartile rankings. Combines OpenAlex, DOAJ, Europe PMC, and Crossref data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOUR_USERNAME.github.io/journalmatch-pro/">
+<meta property="og:site_name" content="JournalMatch Pro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JournalMatch Pro — Zero-APC, OA Fees & Q1–Q4 Journal Finder">
+<meta name="twitter:description" content="Find Zero-APC and Open Access journals with live APC fees and Q1–Q4 quartile rankings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc; --surface:#ffffff; --surface2:#f1f5f9; --ink:#0f172a; --muted:#64748b;
+  --line:#e2e8f0; --accent:#0f766e; --accent-hover:#0d9488; --accent-soft:#f0fdfa;
+  --blue:#2563eb; --blue-soft:#eff6ff;
+  --warn:#b45309; --warnbg:#fffbeb; --danger:#dc2626; --dangerbg:#fef2f2;
+  --q1:#059669; --q1bg:#ecfdf5; --q2:#0284c7; --q2bg:#f0f9ff;
+  --q3:#d97706; --q3bg:#fffbeb; --q4:#64748b; --q4bg:#f1f5f9;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 4px 12px -2px rgba(15,23,42,.06), 0 2px 4px -2px rgba(15,23,42,.04);
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#090d16; --surface:#111827; --surface2:#1e293b; --ink:#f8fafc; --muted:#94a3b8;
+    --line:#1e293b; --accent:#14b8a6; --accent-hover:#2dd4bf; --accent-soft:#134e4a;
+    --blue:#60a5fa; --blue-soft:#1e3a8a;
+    --warn:#fbbf24; --warnbg:#451a03; --danger:#f87171; --dangerbg:#450a0a;
+    --q1:#34d399; --q1bg:#064e3b; --q2:#38bdf8; --q2bg:#0c4a6e;
+    --q3:#fbbf24; --q3bg:#451a03; --q4:#94a3b8; --q4bg:#1e293b;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --shadow:0 8px 20px -4px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter','Noto Sans TC',system-ui,-apple-system,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
+}
+
+/* Commercial App Top Navbar */
+.navbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){
+  .navbar{background:rgba(17,24,39,.88)}
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.brand-icon{
+  width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+.brand span.tag{
+  font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
+}
+.nav-tabs{
+  display:inline-flex;background:var(--surface2);border:1px solid var(--line);
+  border-radius:9px;padding:3px;gap:2px;
+}
+.nav-tabs button{
+  border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.8rem;
+  padding:5px 12px;border-radius:7px;cursor:pointer;transition:all .15s;
+}
+.nav-tabs button.on{
+  background:var(--surface);color:var(--accent);box-shadow:var(--shadow-sm);
+}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.langseg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.langseg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:6px;cursor:pointer}
+.langseg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+
+/* SaaS Two-Column Workspace Layout */
+.workspace{
+  max-width:1280px;margin:0 auto;padding:20px;
+  display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start;
+}
+@media(max-width:960px){
+  .workspace{grid-template-columns:1fr;padding:14px}
+}
+.sidebar{
+  position:sticky;top:72px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+@media(max-width:960px){.sidebar{position:static}}
+
+.panel-title{font-size:.95rem;font-weight:700;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+label.fl{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+input[type=text],input[type=password],input[type=number],textarea,select{
+  width:100%;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);padding:9px 11px;font:inherit;font-size:.88rem;
+  transition:border-color .15s, box-shadow .15s;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+textarea{resize:vertical;min-height:130px}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.76rem;font-weight:500;
+}
+.chip button{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0 2px;font-size:.9rem}
+.chip button:hover{color:var(--danger)}
+
+.btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:8px;padding:8px 13px;font-weight:600;font-size:.83rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;
+}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.big{width:100%;padding:11px;font-size:.92rem;font-weight:700;margin-top:14px}
+.btn.small{padding:5px 9px;font-size:.76rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Q1-Q4 Filter Pills */
+.q-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.q-pills button{
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);
+  border-radius:8px;padding:7px 4px;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;align-items:center;line-height:1.15;
+}
+.q-pills button .q-cnt{font-size:.66rem;font-weight:600;opacity:.8;margin-top:2px}
+.q-pills button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.q-pills button[data-q="Q1"].on{background:var(--q1);border-color:var(--q1);color:#fff}
+.q-pills button[data-q="Q2"].on{background:var(--q2);border-color:var(--q2);color:#fff}
+.q-pills button[data-q="Q3"].on{background:var(--q3);border-color:var(--q3);color:#fff}
+.q-pills button[data-q="Q4"].on{background:var(--q4);border-color:var(--q4);color:#fff}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.seg button{
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);
+  border-radius:8px;padding:7px 6px;font-weight:600;font-size:.74rem;cursor:pointer;line-height:1.25;
+}
+.seg button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+/* Main Results Column */
+.main-col{min-width:0}
+.toolbar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.kpi-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.kpi-item .v{font-size:1.15rem;font-weight:800;line-height:1.1}
+.kpi-item .l{font-size:.72rem;color:var(--muted);font-weight:500}
+
+/* Q1-Q4 Overview Strip */
+.q-overview{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.q-dist-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q-pill-stat{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;
+  font-size:.76rem;font-weight:700;border:1px solid var(--line);background:var(--bg);cursor:pointer;
+  transition:all .15s;
+}
+.q-pill-stat:hover{transform:translateY(-1px)}
+.q-pill-stat.active{box-shadow:0 0 0 2px var(--accent)}
+.q-dot{width:8px;height:8px;border-radius:50%}
+
+/* Sort Bar */
+.sort-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sort-select{
+  width:auto!important;padding:5px 10px!important;font-size:.78rem!important;font-weight:600;
+  background:var(--surface2)!important;border-radius:8px!important;cursor:pointer;
+}
+.sort-dir-btn{padding:5px 9px;font-size:.78rem;font-weight:700;min-width:34px}
+
+.tabs{display:inline-flex;background:var(--surface2);border-radius:8px;padding:3px;gap:2px}
+.tabs button{border:0;background:transparent;padding:5px 12px;border-radius:6px;font-weight:600;font-size:.8rem;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+
+/* Journal Cards */
+.jcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+  transition:border-color .15s, box-shadow .15s;position:relative;overflow:hidden;
+}
+.jcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.jcard.q-border-Q1::before{background:var(--q1)}
+.jcard.q-border-Q2::before{background:var(--q2)}
+.jcard.q-border-Q3::before{background:var(--q3)}
+.jcard.q-border-Q4::before{background:var(--q4)}
+
+.jcard:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.jhead-row{display:flex;gap:14px;align-items:flex-start}
+.jcover{
+  flex:0 0 68px;width:68px;height:94px;border-radius:8px;
+  border:1px solid var(--line);object-fit:cover;background:var(--surface2);
+}
+.jlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;font-size:.76rem}
+.jlinks a{color:var(--blue);text-decoration:none;font-weight:600}
+.jlinks a:hover{text-decoration:underline}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.jtitle{font-size:1.05rem;font-weight:700;color:var(--ink);text-decoration:none}
+.jtitle:hover{color:var(--accent);text-decoration:underline}
+.jmeta{font-size:.8rem;color:var(--muted);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;border-radius:6px;
+  padding:3px 8px;font-size:.73rem;font-weight:700;border:1px solid transparent;
+}
+.badge.tierA{background:var(--q1bg);color:var(--q1)}
+.badge.tierB{background:var(--warnbg);color:var(--warn)}
+.badge.tierC{background:var(--surface2);color:var(--muted)}
+.badge.tierD{background:var(--dangerbg);color:var(--danger);border-color:rgba(220,38,38,.2)}
+.badge.apc-free{background:var(--q1bg);color:var(--q1);border-color:rgba(5,150,105,.25)}
+.badge.apc-paid{background:var(--dangerbg);color:var(--danger);border-color:rgba(220,38,38,.25)}
+.badge.apc-hybrid{background:var(--warnbg);color:var(--warn);border-color:rgba(180,83,9,.25)}
+.badge.q-badge{font-size:.76rem;padding:4px 10px;letter-spacing:.01em;box-shadow:var(--shadow-sm)}
+.badge.q-Q1{background:var(--q1);color:#fff;border-color:var(--q1)}
+.badge.q-Q2{background:var(--q2);color:#fff;border-color:var(--q2)}
+.badge.q-Q3{background:var(--q3);color:#fff;border-color:var(--q3)}
+.badge.q-Q4{background:var(--q4);color:#fff;border-color:var(--q4)}
+.badge.q-est{opacity:.92;border-style:dashed}
+.badge.neutral{background:var(--surface2);color:var(--muted)}
+
+.score-pill{
+  text-align:right;flex-shrink:0;background:var(--surface2);
+  padding:6px 12px;border-radius:10px;border:1px solid var(--line);
+}
+.score-pill .num{font-size:1.25rem;font-weight:800;color:var(--accent);line-height:1}
+.score-pill .lbl{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase}
+
+.metrics-row{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;
+}
+@media(max-width:720px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
+.m-box .ml{font-size:.7rem;color:var(--muted);font-weight:600}
+.m-box .mv{font-weight:700;margin-top:1px}
+.m-box .mv.free{color:var(--q1)}
+.m-box .mv.paid{color:var(--danger)}
+.m-box .mv.hybrid{color:var(--warn)}
+
+.papers-box{margin-top:12px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:.81rem}
+.papers-box ul{margin:4px 0 0;padding-left:16px;color:var(--muted)}
+.papers-box li{margin:3px 0;color:var(--ink)}
+mark{background:rgba(250,204,21,.35);color:inherit;border-radius:2px;padding:0 2px}
+
+.card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.star{border:0;background:transparent;font-size:1.25rem;cursor:pointer;color:var(--muted);padding:2px 6px}
+.star.on{color:#f59e0b}
+
+/* Empty & Banner states */
+.empty-hero{
+  background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:48px 24px;text-align:center;color:var(--muted);
+}
+.empty-hero h3{color:var(--ink);margin:0 0 6px;font-size:1.05rem}
+.banner{border-radius:10px;padding:10px 14px;font-size:.82rem;margin-bottom:14px;font-weight:500}
+.banner.warn{background:var(--warnbg);color:var(--warn);border:1px solid rgba(180,83,9,.2)}
+.banner.info{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(37,99,235,.2)}
+
+/* ============ TUTORIAL PAGE STYLES ============ */
+.tutorial-page{
+  max-width:1160px;margin:0 auto;padding:24px 20px 40px;
+}
+.tut-hero{
+  background:linear-gradient(135deg, var(--accent-soft), var(--surface));
+  border:1px solid var(--line);border-radius:16px;padding:26px 28px;
+  margin-bottom:22px;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.tut-hero h1{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.02em}
+.tut-hero p{margin:0;color:var(--muted);max-width:680px;font-size:.9rem}
+
+.pipeline-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px;
+}
+@media(max-width:860px){.pipeline-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pipeline-grid{grid-template-columns:1fr}}
+.pipe-step{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px;box-shadow:var(--shadow-sm);position:relative;
+}
+.pipe-num{
+  display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;margin-bottom:8px;
+}
+.pipe-step h4{margin:0 0 4px;font-size:.86rem}
+.pipe-step p{margin:0;font-size:.76rem;color:var(--muted)}
+
+.ep-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-sm);
+}
+.ep-header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;
+}
+.ep-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.method-badge{
+  font-family:monospace;font-weight:800;font-size:.76rem;padding:3px 9px;border-radius:6px;
+  letter-spacing:.04em;
+}
+.method-GET{background:var(--q1bg);color:var(--q1);border:1px solid rgba(5,150,105,.3)}
+.method-POST{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(37,99,235,.3)}
+.method-LOCAL{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.ep-name{font-size:1.05rem;font-weight:800;margin:0}
+.ep-role{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+
+.code-url-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--bg);border:1px solid var(--line);border-radius:9px;
+  padding:10px 12px;margin-bottom:14px;overflow-x:auto;
+}
+.code-url-box code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.8rem;color:var(--ink);white-space:nowrap;
+}
+.ep-grid{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start;
+}
+@media(max-width:820px){.ep-grid{grid-template-columns:1fr}}
+.param-table{
+  width:100%;border-collapse:collapse;font-size:.8rem;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;
+}
+.param-table th,.param-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.param-table th{background:var(--surface2);font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.param-table code{
+  font-family:monospace;font-size:.77rem;background:var(--surface2);padding:1px 5px;border-radius:4px;
+}
+.json-box{
+  background:var(--bg);border:1px solid var(--line);border-radius:9px;
+  padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.75rem;line-height:1.45;overflow-x:auto;white-space:pre;color:var(--ink);
+  max-height:240px;overflow-y:auto;
+}
+.ep-test-out{
+  margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface2);
+  font-family:monospace;font-size:.76rem;white-space:pre-wrap;word-break:break-word;
+  border:1px solid var(--line);
+}
+
+/* Drawer & Modal */
+.drawer,.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);z-index:60;display:none}
+.drawer.show{display:block}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(600px,100%);background:var(--surface);overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.modal.show{display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--surface);border-radius:var(--radius);max-width:600px;width:100%;padding:22px;box-shadow:var(--shadow)}
+
+table.res-table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+table.res-table th,table.res-table td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--line)}
+table.res-table th{background:var(--surface2);font-size:.72rem;color:var(--muted);text-transform:uppercase;user-select:none}
+table.res-table th.sortable{cursor:pointer;transition:color .15s}
+table.res-table th.sortable:hover{color:var(--ink)}
+table.res-table th.sortable.active-sort{color:var(--accent)}
+
+details.adv{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.adv summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--muted)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:.84rem;font-weight:600;z-index:80;display:none;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.hidden{display:none!important}
+.small{font-size:.76rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand-group">
+      <div class="brand">
+        <div class="brand-icon">JM</div>
+        <span>JournalMatch</span>
+        <span class="tag">ZERO-APC · OA FEES · Q1–Q4</span>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Primary pages">
+        <button id="navFinder" type="button" class="on" data-i18n="navFinder">期刊比對器</button>
+        <button id="navTutorial" type="button" data-i18n="navTutorial">API 端點教學</button>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn small" id="demoBtn" type="button" data-i18n="demo">載入示範</button>
+      <button class="btn small" id="settingsModalBtn" type="button" data-i18n="apiSettings">API / 診斷</button>
+      <div class="langseg" role="group" aria-label="Language">
+        <button id="langZh" type="button">繁中</button>
+        <button id="langEn" type="button">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE 1: MAIN JOURNAL FINDER WORKSPACE -->
+<main class="workspace" id="finderPage">
+  <!-- LEFT SIDEBAR: CLEAN COMMERCIAL INPUT & FILTERS -->
+  <aside class="sidebar">
+    <div class="panel-title">
+      <span data-i18n="inputTitle">稿件資訊與篩選</span>
+      <div style="display:flex;gap:4px">
+        <button class="btn small" id="sampleBtn" type="button" data-i18n="sample">範例</button>
+        <button class="btn small" id="clearBtn" type="button" data-i18n="clear">清除</button>
+      </div>
+    </div>
+
+    <label class="fl" for="mTitle" data-i18n="titleL">稿件題名</label>
+    <input type="text" id="mTitle" data-i18n-ph="titlePh" placeholder="輸入英文或中文論文題名…">
+
+    <label class="fl" for="mAbstract" data-i18n="absL">論文摘要</label>
+    <textarea id="mAbstract" data-i18n-ph="absPh" placeholder="貼上摘要（至少 60 字元），系統自動萃取關鍵詞並配對免 APC 期刊…"></textarea>
+    <div style="display:flex;justify-content:space-between;font-size:.73rem;color:var(--muted);margin-top:4px">
+      <span id="wordCount">0 words</span>
+      <span>Ctrl+Enter</span>
+    </div>
+
+    <div class="chips" id="kwChips"></div>
+
+    <!-- Q1 - Q4 RANKING FILTER -->
+    <label class="fl" data-i18n="qFilterL">期刊分區篩選 (Q1 – Q4 排名)</label>
+    <div class="q-pills" id="qPills">
+      <button type="button" data-q="all" class="on"><span data-i18n="allQ">全部</span><span class="q-cnt" id="cnt-all"></span></button>
+      <button type="button" data-q="Q1"><span>Q1</span><span class="q-cnt" id="cnt-Q1"></span></button>
+      <button type="button" data-q="Q2"><span>Q2</span><span class="q-cnt" id="cnt-Q2"></span></button>
+      <button type="button" data-q="Q3"><span>Q3</span><span class="q-cnt" id="cnt-Q3"></span></button>
+      <button type="button" data-q="Q4"><span>Q4</span><span class="q-cnt" id="cnt-Q4"></span></button>
+    </div>
+    <p class="small" style="margin:5px 0 0" data-i18n="qHelp">支援即時篩選已登錄／查證之 JCR·Scimago Q1–Q4，及依 OpenAlex 引用百分位推估之分區。</p>
+    <label class="fl" for="sjrFile" data-i18n="sjrL">匯入 Scimago 分區 CSV（scimagojr.com 下載）</label>
+    <input type="file" id="sjrFile" accept=".csv,text/csv">
+    <p class="small" id="sjrStatus" style="margin:5px 0 0"></p>
+
+    <!-- APC MODE (NOW SUPPORTS VIEWING PAID OA FEES) -->
+    <label class="fl" data-i18n="apcModeL">APC 費用與開放取用篩選</label>
+    <div class="seg" id="apcSeg">
+      <button type="button" data-mode="standard" class="on" data-i18n="apcStd">免 APC (A+B)</button>
+      <button type="button" data-mode="strict" data-i18n="apcStrict">僅鑽石 OA (A)</button>
+      <button type="button" data-mode="all" data-i18n="apcAll">含付費 OA (顯示 APC)</button>
+    </div>
+    <p class="small" style="margin:5px 0 0" data-i18n="apcHelp">切換至「含付費 OA」可同時比較 Gold OA / Hybrid 期刊之最新 APC 版面費。</p>
+
+    <details class="adv">
+      <summary data-i18n="moreFilters">進階過濾（年份、必含詞、排除詞、權重）</summary>
+      <label class="fl" data-i18n="yearL">論文年份</label>
+      <select id="yearSel">
+        <option value="2021" selected>2021+</option>
+        <option value="2019">2019+</option>
+        <option value="2016">2016+</option>
+        <option value="0" data-i18n="yAll">不限年份</option>
+      </select>
+
+      <label class="fl" for="mustIn" data-i18n="mustL">必含關鍵詞（逗號分隔）</label>
+      <input type="text" id="mustIn" placeholder="e.g. zebrafish, embryo">
+
+      <label class="fl" for="exclTerms" data-i18n="exclL">排除關鍵詞（逗號分隔）</label>
+      <input type="text" id="exclTerms" placeholder="e.g. clinical trial, patient">
+
+      <label class="fl" for="precSlider" data-i18n="precL">精準度門檻</label>
+      <input type="range" id="precSlider" min="0" max="100" value="45" style="width:100%;accent-color:var(--accent)">
+    </details>
+
+    <button class="btn primary big" id="searchBtn" type="button" data-i18n="search">搜尋期刊與 APC 費用</button>
+    <div id="progress" class="small hidden" style="margin-top:8px;text-align:center;color:var(--accent);font-weight:600"></div>
+  </aside>
+
+  <!-- RIGHT MAIN CONTENT: RESULTS -->
+  <section class="main-col">
+    <div id="statusBanners"></div>
+
+    <div id="emptyHero" class="empty-hero">
+      <h3 data-i18n="heroTitle">輸入論文題名與摘要，立即比對免 APC / OA 費用與 Q1–Q4 分區</h3>
+      <p style="max-width:540px;margin:0 auto 16px;font-size:.86rem" data-i18n="heroSub">系統自動融合語意檢索、DOAJ 鑽石開放取用資料庫、OpenAlex APC 費用清單與引用影響力分區評估，協助您快速鎖定最佳目標期刊。</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn primary" id="heroSampleBtn" type="button" data-i18n="trySample">載入範例並立即搜尋</button>
+        <button class="btn" id="heroTutorialBtn" type="button" data-i18n="openTutBtn">查看 API 端點教學 ↗</button>
+      </div>
+    </div>
+
+    <div id="resultsSection" class="hidden">
+      <div class="toolbar">
+        <div class="kpi-strip" id="kpis"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <!-- SORT CONTROLS -->
+          <div class="sort-bar">
+            <span class="small" style="font-weight:600" data-i18n="sortL">排序：</span>
+            <select id="sortBy" class="sort-select" aria-label="Sort by">
+              <option value="total" data-i18n="sTotal">綜合評分</option>
+              <option value="quartile" data-i18n="sQuartile">Q1–Q4 分區等級</option>
+              <option value="apc" data-i18n="sApc">APC 費用 (低→高)</option>
+              <option value="fit" data-i18n="sFit">主題契合度</option>
+              <option value="citedness" data-i18n="sCited">影響力 / 引用代理</option>
+              <option value="hIndex" data-i18n="sHindex">h-index</option>
+              <option value="pubWeeks" data-i18n="sSpeed">審稿刊登速度</option>
+              <option value="tier" data-i18n="sTier">APC 驗證等級 (A→D)</option>
+              <option value="name" data-i18n="sName">期刊名稱 (A–Z)</option>
+            </select>
+            <button type="button" class="btn small sort-dir-btn" id="sortDirBtn" title="切換升冪 / 降冪">↓</button>
+          </div>
+
+          <div class="tabs" id="viewTabs">
+            <button type="button" data-view="cards" class="on" data-i18n="vCards">卡片檢視</button>
+            <button type="button" data-view="table" data-i18n="vTable">表格</button>
+            <button type="button" data-view="short" data-i18n="vShort">已收藏</button>
+          </div>
+          <button class="btn small" id="csvBtn" type="button">CSV</button>
+          <button class="btn small" id="showExcludedBtn" type="button"></button>
+        </div>
+      </div>
+
+      <!-- Q1-Q4 INTERACTIVE DISTRIBUTION STRIP -->
+      <div class="q-overview" id="qOverview"></div>
+
+      <div id="listWrap"></div>
+      <div id="excludedWrap" class="hidden"></div>
+    </div>
+  </section>
+</main>
+
+<!-- PAGE 2: INTERACTIVE API ENDPOINTS TUTORIAL PAGE -->
+<section id="tutorialPage" class="tutorial-page hidden" aria-label="API Endpoints Tutorial"></section>
+
+<!-- JOURNAL DETAIL & Q1-Q4 / IF / APC EDITOR DRAWER -->
+<div class="drawer" id="drawer"><div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div>
+      <h2 id="dTitle" style="margin:0;font-size:1.15rem"></h2>
+      <p class="small" id="dSub" style="margin:2px 0 0"></p>
+    </div>
+    <button class="btn small" id="closeDrawer" type="button">✕</button>
+  </div>
+  <div id="dBody"></div>
+</div></div>
+
+<!-- COVER LETTER MODAL -->
+<div class="modal" id="coverModal"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 style="margin:0" data-i18n="coverT">投稿信草稿 (Cover Letter)</h3>
+    <button class="btn small" id="closeCover" type="button">✕</button>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px">
+    <select id="coverJournal"></select>
+    <select id="coverLang"><option value="en">English</option><option value="zh">繁體中文</option></select>
+  </div>
+  <textarea id="coverText" rows="11"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+    <button class="btn small" id="copyCover" type="button" data-i18n="copy">複製內容</button>
+    <button class="btn small primary" id="dlCover" type="button">⬇ Markdown</button>
+  </div>
+</div></div>
+
+<!-- API KEYS & DIAGNOSTICS MODAL -->
+<div class="modal" id="apiModal"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 style="margin:0" data-i18n="apiSettings">API 金鑰與系統診斷</h3>
+    <button class="btn small" id="closeApiModal" type="button">✕</button>
+  </div>
+  <label class="fl" for="oaKey">OpenAlex API Key（選填，提升每日語意檢索額度）</label>
+  <div style="display:flex;gap:6px">
+    <input type="password" id="oaKey" placeholder="OpenAlex API key">
+    <button class="btn small primary" id="saveOa" type="button" data-i18n="save">儲存</button>
+  </div>
+  <label class="fl" for="gemKey">Gemini API Key（選填，一鍵查證官方 JCR Impact Factor、Q1–Q4 與最新 APC 費用）</label>
+  <div style="display:flex;gap:6px">
+    <input type="password" id="gemKey" placeholder="AIza...">
+    <button class="btn small primary" id="saveGem" type="button" data-i18n="save">儲存</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    <button class="btn small" id="clearCacheBtn" type="button" data-i18n="clearCache">清除快取</button>
+    <button class="btn small" id="selfTestBtn" type="button" data-i18n="selfTest">連線檢測</button>
+  </div>
+  <div id="selfTestOut" class="small" style="margin-top:8px;white-space:pre-wrap"></div>
+  <label class="fl">Diagnostics Log</label>
+  <div id="diagLog" style="font-size:.74rem;font-family:monospace;white-space:pre-wrap;max-height:160px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px">Ready.</div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============ BILINGUAL DICTIONARY ============ */
+var I18N={
+zh:{
+  navFinder:"期刊比對器",navTutorial:"API 端點教學",openTutBtn:"查看 API 端點教學 ↗",
+  demo:"載入示範",apiSettings:"API / 診斷",inputTitle:"稿件資訊與篩選",sample:"範例",clear:"清除",
+  titleL:"稿件題名",titlePh:"例如：Polystyrene microplastics induce neurodevelopmental toxicity in zebrafish embryos",
+  absL:"論文摘要",absPh:"貼上摘要全文（至少 60 字元），系統自動萃取關鍵詞並配對期刊…",
+  sjrL:"匯入 Scimago 分區 CSV（scimagojr.com 下載）",sjrNone:"尚未匯入；目前分區多為依引用數推估 (≈)。",sjrLoaded:"已匯入期刊數：",sjrBad:"無法讀取：請使用 Scimago 下載的原始 CSV",sjrNoSave:"已匯入，但無法儲存；重新整理後需再匯入",metricsFail:"無法從 OpenAlex 取得部分期刊指標，分區可能顯示為 Q —。請在設定中加入免費 OpenAlex API Key，或匯入 Scimago CSV。",
+  qFilterL:"期刊分區篩選 (Q1 – Q4 排名)",allQ:"全部",
+  qHelp:"同時支援「官方登錄 / Gemini 查證之 Q1–Q4」與「引用影響力推估分區（Est. Q1–Q4）」。",
+  apcModeL:"APC 費用與開放取用篩選",apcStd:"免 APC (A+B)",apcStrict:"僅鑽石 OA (A)",apcAll:"含付費 OA (A–D)",
+  apcHelp:"切換至「含付費 OA」可同時檢視並比較 Gold OA 與 Hybrid 期刊之最新 APC 版面費。",
+  moreFilters:"進階過濾（年份、必含詞、排除詞、精準度）",yearL:"相似論文年份",yAll:"不限年份",
+  mustL:"必含詞（逗號分隔）",exclL:"排除詞（逗號分隔）",precL:"精準度門檻",
+  search:"搜尋期刊與 APC 費用",heroTitle:"輸入論文題名與摘要，立即比對免 APC / OA 費用與 Q1–Q4 分區",
+  heroSub:"整合語意檢索、DOAJ 鑽石開放取用資料庫、OpenAlex APC 費用與引用影響力分區評估，協助您快速鎖定目標期刊。",
+  trySample:"載入範例並立即搜尋",vCards:"卡片檢視",vTable:"表格",vShort:"已收藏",
+  tierA:"A · DOAJ 鑽石 OA ($0)",tierB:"B · 訂閱免 APC（Hybrid OA 選配）",tierC:"C · APC 待確認",tierD:"D · 付費 Gold OA",
+  apcFeeL:"APC 費用",apcFreeTxt:"$0 (鑽石 OA)",apcSubFree:"$0 訂閱",apcVerify:"待查證",
+  fit:"契合度",total:"綜合評分",proxy:"2年引用代理",pubTime:"刊登週數",evPapers:"相關證據論文",
+  details:"詳情 / 編輯 APC 與 Q1–Q4",coverBtn:"投稿信",showEx:"已排除",hideEx:"隱藏排除",
+  kMatched:"符合期刊",kQ1:"Q1 期刊",kA:"A級免APC",kShort:"已收藏",
+  coverT:"投稿信草稿",copy:"複製",save:"儲存",saved:"已儲存 ✓",copied:"已複製 ✓",
+  searching:"正在高速檢索並分析期刊分區與 APC 費用…",needAbs:"請輸入至少 60 字元的摘要。",
+  clearCache:"清除快取",selfTest:"連線檢測",
+  noRes:"目前篩選條件（如 Q1–Q4 或 APC 模式）下無符合期刊，請嘗試切換至「全部」分區或「含付費 OA」。",
+  verifyGem:"Gemini 查證官方 IF / Q1–Q4 / APC",manualIF:"手動登錄 IF",manualQ:"手動選擇分區 (Q1–Q4)",
+  manualApc:"手動更新 APC 費用 (USD)",manualApcNote:"OA 費用備註 / 貨幣（如 EUR 2,400 或 Hybrid OA）",
+  srcL:"來源備註（如 JCR 2025 / 期刊官網）",apply:"套用分區、IF 與 APC",
+  doajIntel:"APC 與開放取用明細",homepage:"期刊官網",doajP:"DOAJ 頁面",apcPolicy:"APC 費用頁",
+  shortEmpty:"尚未收藏任何期刊，點擊卡片右上角 ★ 即可加入。",
+  sortL:"排序：",sTotal:"綜合評分",sQuartile:"Q1–Q4 分區等級",sApc:"APC 費用 (低→高)",sFit:"主題契合度",
+  sCited:"影響力 / 引用代理",sHindex:"h-index",sSpeed:"審稿刊登速度",
+  sTier:"APC 驗證等級 (A→D)",sName:"期刊名稱 (A–Z)",
+  qDistLabel:"分區分佈：",
+  qFull:{Q1:"Q1 頂尖前 25%",Q2:"Q2 中上 25–50%",Q3:"Q3 中下 50–75%",Q4:"Q4 後 25%"}
+},
+en:{
+  navFinder:"Journal Finder",navTutorial:"API Endpoints Tutorial",openTutBtn:"Explore API Tutorial ↗",
+  demo:"Load Demo",apiSettings:"API / Diagnostics",inputTitle:"Manuscript & Filters",sample:"Sample",clear:"Clear",
+  titleL:"Manuscript Title",titlePh:"e.g. Polystyrene microplastics induce neurodevelopmental toxicity in zebrafish embryos",
+  absL:"Abstract",absPh:"Paste abstract (min 60 chars) to match journals, APC fees, and Q1–Q4 rankings…",
+  sjrL:"Import Scimago quartile CSV (from scimagojr.com)",sjrNone:"Not imported. Quartiles are mostly citation-based estimates (≈).",sjrLoaded:"Journals imported:",sjrBad:"Could not read it. Use the original CSV downloaded from Scimago.",sjrNoSave:"Imported, but it could not be saved. Import again after reloading.",metricsFail:"Some journal metrics could not be fetched from OpenAlex, so they may show Q —. Add a free OpenAlex API key in Settings, or import the Scimago CSV.",
+  qFilterL:"Journal Quartile Filter (Q1 – Q4)",allQ:"All",
+  qHelp:"Matches verified JCR/Scimago quartiles as well as citation-percentile estimated quartiles (Est. Q1–Q4).",
+  apcModeL:"APC Fee & Open Access Filter",apcStd:"Zero-APC (A+B)",apcStrict:"Diamond OA (A)",apcAll:"All incl. Paid OA",
+  apcHelp:"Switch to 'All incl. Paid OA' to compare Gold OA & Hybrid Open Access APC fees side by side.",
+  moreFilters:"Advanced Filters (Year, Must-include, Exclude, Precision)",yearL:"Paper Year Range",yAll:"Any Year",
+  mustL:"Must-include terms (comma-separated)",exclL:"Exclude terms (comma-separated)",precL:"Precision Threshold",
+  search:"Find Journals & APC Fees",heroTitle:"Match Zero-APC & Open Access Journals with Live APC Fees & Q1–Q4 Ranks",
+  heroSub:"Combines semantic search, DOAJ Diamond OA verification, OpenAlex APC fee data, and citation impact quartiles in one clean workspace.",
+  trySample:"Load Sample & Search Now",vCards:"Cards",vTable:"Table",vShort:"Shortlist",
+  tierA:"A · DOAJ Diamond OA ($0)",tierB:"B · Subscription Free (Hybrid OA optional)",tierC:"C · Verify APC",tierD:"D · Paid Gold OA",
+  apcFeeL:"APC Fee",apcFreeTxt:"$0 (Diamond OA)",apcSubFree:"$0 Sub",apcVerify:"Verify",
+  fit:"Topic Fit",total:"Match Score",proxy:"2yr Citedness",pubTime:"Pub. Speed",evPapers:"Similar Evidence Papers",
+  details:"Details / Edit APC & Q1–Q4",coverBtn:"Cover Letter",showEx:"Excluded",hideEx:"Hide Excluded",
+  kMatched:"Matched",kQ1:"Q1 Journals",kA:"Tier-A Free",kShort:"Shortlisted",
+  coverT:"Cover Letter Draft",copy:"Copy",save:"Save",saved:"Saved ✓",copied:"Copied ✓",
+  searching:"Searching & computing Q1–Q4 rankings and APC fees…",needAbs:"Please enter an abstract of at least 60 characters.",
+  clearCache:"Clear Cache",selfTest:"Self-Test",
+  noRes:"No journals match the selected Q1–Q4 or APC filter. Try selecting 'All' quartiles or 'All incl. Paid OA'.",
+  verifyGem:"Verify Official IF / Q1–Q4 / APC via Gemini",manualIF:"Manual IF",manualQ:"Quartile (Q1–Q4)",
+  manualApc:"Update APC Fee (USD)",manualApcNote:"APC Note / Original Currency (e.g. EUR 2,400)",
+  srcL:"Source (e.g. JCR 2025 / Journal Website)",apply:"Save Rank, IF & APC",
+  doajIntel:"APC & Open Access Breakdown",homepage:"Journal Site",doajP:"DOAJ Record",apcPolicy:"APC Info",
+  shortEmpty:"No shortlisted journals yet. Click ★ on any card to save.",
+  sortL:"Sort:",sTotal:"Match Score",sQuartile:"Quartile (Q1–Q4)",sApc:"APC Fee (Low→High)",sFit:"Topic Fit",
+  sCited:"Impact / Citedness",sHindex:"h-index",sSpeed:"Pub. Speed",
+  sTier:"APC Tier (A→D)",sName:"Journal Name (A–Z)",
+  qDistLabel:"Quartile Breakdown:",
+  qFull:{Q1:"Q1 · Top 25%",Q2:"Q2 · 25–50%",Q3:"Q3 · 50–75%",Q4:"Q4 · 75–100%"}
+}
+};
+
+var STOP=new Set(("the and for with that this from are was were been have has had into onto over under between among through during before after above below these those such each other more most some only also very can may will would could should their there here when where which while than then both either neither not but yet nor as at by in of on to up is it an be or we our us they them he she his her its who whom study studies using used use based results show showed shown analysis data method methods model models effect effects impact impacts role level levels high low significantly significant observed found reported investigated evaluated examined assessed proposed developed compared approach approaches system systems process processes factor factors increase increased increasing decrease decreased potential within across however therefore thus moreover furthermore although addition including related associated due well new novel two three one first second present presents demonstrate demonstrated suggest suggests suggested via per among using").split(" "));
+var SYNONYMS={"danio rerio":["zebrafish"],"zebrafish":["danio rerio"],"microplastics":["microplastic","nanoplastics"],"nanoplastics":["microplastics"],"rna-seq":["transcriptomic","transcriptome"],"oxidative stress":["ros","reactive oxygen species"]};
+
+var store={
+  get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  json:function(k){try{return JSON.parse(this.get(k)||"{}")||{}}catch(e){return{}}}
+};
+
+var state={
+  page:"finder", // "finder" | "tutorial"
+  lang:store.get("jmz_lang")==="en"?"en":"zh",
+  keywords:[],kwWeights:{},
+  qFilter:"all",
+  apcMode:"standard", // "standard" (A+B+C) | "strict" (A) | "all" (A+B+C+D)
+  sortBy:"total",
+  sortDir:"desc",
+  yearFrom:2021,
+  view:"cards",
+  candidates:[],excluded:[],hijackedCount:0,
+  shortlist:store.json("jmz_short"),
+  manual:store.json("jmz_manual"),
+  sjr:(function(){try{return JSON.parse(localStorage.getItem("jmz_sjr"))}catch(e){return null}})(),
+  gemKey:store.get("jmz_gem")||"",
+  oaKey:store.get("jmz_oa_key")||"",
+  providerMode:"openalex",fallbackActive:false,
+  isDemo:false,showExcluded:false,
+  manuscriptTopics:{},diagnostics:[],
+  searchToken:0,loading:false,hasSearched:false
+};
+
+function $(id){return document.getElementById(id)}
+function t(k){return (I18N[state.lang]&&I18N[state.lang][k])||I18N.en[k]||k}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var toastTimer;
+function toast(m){var e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.classList.remove("show")},2400)}
+
+/* Safe iframe-compatible copy helper */
+function copyText(text){
+  var ta=document.createElement("textarea");
+  ta.value=text;ta.style.position="fixed";ta.style.left="-9999px";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast(t("copied"))}catch(e){toast("Copy failed")}
+  document.body.removeChild(ta);
+}
+
+/* ============ KEYPHRASE EXTRACTION ============ */
+function extractKeyphrases(title,abstract){
+  var text=((title||"")+" "+(title||"")+" "+(abstract||"")).toLowerCase().replace(/[^a-z0-9\s\-]/g," ");
+  var toks=text.split(/\s+/).filter(function(w){return w.length>=3&&!STOP.has(w)&&!/^\d+$/.test(w)});
+  var freq={};
+  toks.forEach(function(w){freq[w]=(freq[w]||0)+1});
+  for(var i=0;i<toks.length-1;i++){
+    var bi=toks[i]+" "+toks[i+1];
+    if(!STOP.has(toks[i])&&!STOP.has(toks[i+1]))freq[bi]=(freq[bi]||0)+1.6;
+  }
+  var titleLow=(title||"").toLowerCase();
+  var entries=Object.keys(freq).map(function(k){var w=freq[k];if(titleLow.indexOf(k)>=0)w*=1.8;return{k:k,w:w}});
+  entries.sort(function(a,b){return b.w-a.w});
+  var out=[],weights={};
+  entries.forEach(function(e){
+    if(!out.some(function(o){return o.indexOf(e.k)>=0})&&out.length<10){
+      out.push(e.k);weights[e.k]=Math.round(e.w*10)/10;
+    }
+  });
+  return{list:out,weights:weights};
+}
+function refreshExtraction(){
+  var title=$("mTitle").value,abs=$("mAbstract").value;
+  var ex=extractKeyphrases(title,abs);
+  state.keywords=ex.list;state.kwWeights=ex.weights;
+  renderKw();
+  var wc=(abs.trim()?abs.trim().split(/\s+/).length:0);
+  $("wordCount").textContent=wc+" words";
+}
+function renderKw(){
+  var box=$("kwChips");box.innerHTML="";
+  state.keywords.forEach(function(kw,i){
+    var chip=document.createElement("span");chip.className="chip";
+    chip.innerHTML='<span>'+esc(kw)+'</span><button type="button" aria-label="remove">×</button>';
+    chip.querySelector("button").addEventListener("click",function(){state.keywords.splice(i,1);renderKw()});
+    box.appendChild(chip);
+  });
+}
+function expandedTerms(){
+  var set={};
+  state.keywords.forEach(function(k){
+    set[k]=1;
+    if(SYNONYMS[k])SYNONYMS[k].forEach(function(s){set[s]=1});
+  });
+  return Object.keys(set);
+}
+
+/* ============ JOURNAL METRICS (OpenAlex) & SCIMAGO IMPORT ============ */
+function normIssn(c){return String(c||"").replace(/[^0-9Xx]/g,"").toUpperCase()}
+function normTitle(n){return String(n||"").toLowerCase().replace(/&/g,"and").replace(/^the\s+/,"").replace(/[^a-z0-9\u00c0-\u024f\u4e00-\u9fff]+/g," ").trim()}
+function hyphenIssn(c){var n=normIssn(c);return n.length===8?n.slice(0,4)+"-"+n.slice(4):""}
+
+async function fetchSourcesByIssn(issns){
+  var list=issns.map(hyphenIssn).filter(function(c,i,a){return c&&a.indexOf(c)===i});
+  var map={},failed=false;
+  for(var i=0;i<list.length;i+=40){
+    try{
+      var d=await fetchRetry(oaUrl("https://api.openalex.org/sources?filter=issn:"+list.slice(i,i+40).join("|")+"&per-page=100"),{label:"OA Sources by ISSN",timeout:11000});
+      (d.results||[]).forEach(function(src){(src.issn||[]).concat(src.issn_l||[]).forEach(function(c){map[normIssn(c)]=src})});
+    }catch(e){failed=true}
+  }
+  return{map:map,failed:failed};
+}
+
+function parseSemicolonLine(line){
+  var out=[],cur="",q=false;
+  for(var i=0;i<line.length;i++){
+    var c=line[i];
+    if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}
+    else if(c===";"&&!q){out.push(cur);cur=""}
+    else cur+=c;
+  }
+  out.push(cur);return out;
+}
+
+function parseSjrCsv(text){
+  var lines=text.replace(/^\ufeff/,"").split(/\r?\n/);
+  var head=parseSemicolonLine(lines[0]||"").map(function(h){return h.trim().toLowerCase()});
+  var ti=head.indexOf("title"),ii=head.indexOf("issn"),qi=head.indexOf("sjr best quartile");
+  if(ti<0||ii<0||qi<0)return null;
+  var data={issn:{},title:{},count:0};
+  for(var n=1;n<lines.length;n++){
+    if(!lines[n])continue;
+    var f=parseSemicolonLine(lines[n]),q=String(f[qi]||"").trim().toUpperCase();
+    if(!/^Q[1-4]$/.test(q))continue;
+    var d=q.charAt(1);
+    String(f[ii]||"").split(",").forEach(function(c){var k=normIssn(c);if(k.length===8)data.issn[k]=d});
+    var tk=normTitle(f[ti]);if(tk)data.title[tk]=d;
+    data.count++;
+  }
+  return data.count?data:null;
+}
+
+function sjrLookup(j){
+  if(!state.sjr)return null;
+  var codes=[j.issnL].concat(j.issn||[]);
+  for(var i=0;i<codes.length;i++){var d=state.sjr.issn[normIssn(codes[i])];if(d)return"Q"+d}
+  var byTitle=state.sjr.title[normTitle(j.name)];
+  return byTitle?"Q"+byTitle:null;
+}
+
+function updateSjrStatus(){
+  var el=$("sjrStatus");if(!el)return;
+  el.textContent=state.sjr?t("sjrLoaded")+" "+state.sjr.count:t("sjrNone");
+}
+
+function importSjr(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var data=parseSjrCsv(String(reader.result));
+    if(!data){toast(t("sjrBad"));return}
+    state.sjr=data;
+    var saved=true;
+    try{localStorage.setItem("jmz_sjr",JSON.stringify(data))}catch(e){saved=false}
+    updateSjrStatus();
+    toast(saved?t("saved"):t("sjrNoSave"));
+    if(state.candidates.length)renderAll();
+  };
+  reader.readAsText(file);
+}
+
+/* ============ APC RESOLUTION & FORMATTING ============ */
+function fmtMoney(amount, currency){
+  if(amount==null||isNaN(amount))return "";
+  var cur=(currency||"USD").toUpperCase();
+  var num=Number(amount).toLocaleString("en-US");
+  if(cur==="USD")return "$"+num;
+  if(cur==="EUR")return "€"+num;
+  if(cur==="GBP")return "£"+num;
+  return cur+" "+num;
+}
+
+function resolveApc(j){
+  var m=state.manual[j.id]||{};
+  // 1. User manual override
+  if(m.apcUsd!==""&&m.apcUsd!=null&&!isNaN(Number(m.apcUsd))){
+    var u=Number(m.apcUsd);
+    return {
+      usd:u,
+      currency:"USD",
+      raw:m.apcNote||(u===0?t("apcFreeTxt"):fmtMoney(u,"USD")+" OA"),
+      effectiveCost:j.hybrid?0:u,
+      sortCost:u,
+      status:u===0?"free":(j.hybrid?"hybrid":"paid"),
+      source:m.src||"Manual update",
+      url:j.apcUrl||""
+    };
+  }
+  // 2. Gemini live-verified APC
+  if(j.gemini&&typeof j.gemini.apcUsd==="number"){
+    var gu=j.gemini.apcUsd;
+    return {
+      usd:gu,
+      currency:"USD",
+      raw:j.gemini.apcNote||(gu===0?t("apcFreeTxt"):fmtMoney(gu,"USD")+" OA"),
+      effectiveCost:j.hybrid?0:gu,
+      sortCost:gu,
+      status:gu===0?"free":(j.hybrid?"hybrid":"paid"),
+      source:j.gemini.src||"Gemini verified",
+      url:j.apcUrl||""
+    };
+  }
+  // 3. Tier A Diamond OA
+  if(j.tier==="A"){
+    return {
+      usd:0,currency:"USD",raw:t("apcFreeTxt"),effectiveCost:0,sortCost:0,
+      status:"free",source:"DOAJ has_apc=false",url:j.apcUrl||""
+    };
+  }
+  // 4. Paid Gold OA (Tier D) or Hybrid (Tier B) with known fee
+  var amt=(typeof j.apcUsd==="number"&&j.apcUsd>0)?j.apcUsd:(typeof j.apcAmount==="number"&&j.apcAmount>0?j.apcAmount:null);
+  var cur=j.apcUsd>0?"USD":(j.apcCurrency||"USD");
+  if(j.tier==="D"){
+    return {
+      usd:amt,currency:cur,
+      raw:amt?fmtMoney(amt,cur)+" OA":"Paid OA",
+      effectiveCost:amt!=null?amt:99999,
+      sortCost:amt!=null?amt:99999,
+      status:"paid",
+      source:j.apcSource||"DOAJ / OpenAlex",
+      url:j.apcUrl||""
+    };
+  }
+  if(j.tier==="B"){
+    return {
+      usd:amt,currency:cur,
+      raw:amt?(t("apcSubFree")+" / "+fmtMoney(amt,cur)+" OA"):t("apcSubFree"),
+      effectiveCost:0,
+      sortCost:amt!=null?(0.1+amt/1e6):0.05,
+      status:"hybrid",
+      source:j.apcSource||(amt?"Hybrid Subscription + OA Option":"Subscription Journal"),
+      url:j.apcUrl||""
+    };
+  }
+  // 5. Tier C (unverified)
+  return {
+    usd:null,currency:"USD",raw:t("apcVerify"),effectiveCost:50000,sortCost:50000,
+    status:"unknown",source:"Unverified",url:j.apcUrl||""
+  };
+}
+
+/* ============ SCORING, Q1-Q4 RESOLUTION & SORTING ============ */
+function recencyWeight(year){if(!year)return 0.6;return Math.max(0.45,1-(new Date().getFullYear()-year)*0.07)}
+function cosine(a,b){var dot=0,na=0,nb=0,k;for(k in a){na+=a[k]*a[k];if(b[k])dot+=a[k]*b[k]}for(k in b)nb+=b[k]*b[k];return(!na||!nb)?0:dot/(Math.sqrt(na)*Math.sqrt(nb))}
+
+function resolveQuartile(j){
+  var m=state.manual[j.id];
+  if(m&&m.q)return{q:m.q.toUpperCase(),verified:true,src:m.src||"Manual",ifv:m.ifv||""};
+  var sq=sjrLookup(j);
+  if(sq)return{q:sq,verified:true,src:"Scimago SJR best quartile (imported)",ifv:(m&&m.ifv)||(j.gemini&&j.gemini.ifv)||j.ifv||""};
+  if(j.gemini&&j.gemini.q)return{q:j.gemini.q.toUpperCase(),verified:true,src:j.gemini.src||"Gemini",ifv:j.gemini.ifv||""};
+  if(j.quartile)return{q:j.quartile.toUpperCase(),verified:true,src:"JCR / Indexed",ifv:j.ifv||""};
+  if(j.citedness>0){
+    var mifv=(m&&m.ifv)||"";
+    var est=j.citedness>=3.5?"Q1":(j.citedness>=2.0?"Q2":(j.citedness>=1.0?"Q3":"Q4"));
+    return{q:est,verified:false,src:"Est. by 2yr citedness",ifv:mifv};
+  }
+  return{q:"—",verified:false,src:"",ifv:(m&&m.ifv)||""};
+}
+
+function qRankNum(q){return q==="Q1"?1:(q==="Q2"?2:(q==="Q3"?3:(q==="Q4"?4:9)))}
+function tierRankNum(tr){return tr==="A"?1:(tr==="B"?2:(tr==="C"?3:(tr==="D"?4:9)))}
+
+function findJournal(id){
+  return state.candidates.filter(function(x){return x.id===id})[0]||(state.shortlist[id]&&state.shortlist[id].j)||null;
+}
+function shortItems(){
+  return Object.keys(state.shortlist).map(findJournal).filter(Boolean);
+}
+
+function applySort(arr){
+  var by=state.sortBy,dir=state.sortDir==="asc"?1:-1;
+  arr.sort(function(a,b){
+    var cmp=0;
+    if(by==="total"){
+      cmp=(a.total-b.total)*dir;
+    }else if(by==="fit"){
+      cmp=(a.fit-b.fit)*dir;
+    }else if(by==="apc"){
+      // Lowest APC first in default "desc" (best-first) mode
+      var aa=a.apcInfo?a.apcInfo.sortCost:99999;
+      var ba=b.apcInfo?b.apcInfo.sortCost:99999;
+      cmp=(ba-aa)*dir;
+    }else if(by==="citedness"){
+      var ca=parseFloat(a.qInfo&&a.qInfo.ifv)||a.citedness||0;
+      var cb=parseFloat(b.qInfo&&b.qInfo.ifv)||b.citedness||0;
+      cmp=(ca-cb)*dir;
+    }else if(by==="hIndex"){
+      cmp=((a.hIndex||0)-(b.hIndex||0))*dir;
+    }else if(by==="pubWeeks"){
+      var wa=a.pubWeeks!=null?a.pubWeeks:999;
+      var wb=b.pubWeeks!=null?b.pubWeeks:999;
+      cmp=(wb-wa)*dir;
+    }else if(by==="quartile"){
+      var qa=qRankNum(a.qInfo?a.qInfo.q:"—");
+      var qb=qRankNum(b.qInfo?b.qInfo.q:"—");
+      cmp=(qb-qa)*dir;
+      if(cmp===0)cmp=(b.citedness-a.citedness);
+    }else if(by==="tier"){
+      var ta=tierRankNum(a.tier);
+      var tb=tierRankNum(b.tier);
+      cmp=(tb-ta)*dir;
+    }else if(by==="name"){
+      cmp=a.name.localeCompare(b.name)*(state.sortDir==="desc"?1:-1);
+    }
+    return cmp!==0?cmp:(b.total-a.total);
+  });
+  return arr;
+}
+
+function scoreCandidates(skipQFilter){
+  var p=+$("precSlider").value;
+  var minFit=0.14+0.0035*p;
+  var maxCited=0;
+  state.candidates.forEach(function(j){if(j.citedness>maxCited)maxCited=j.citedness});
+  var logMax=maxCited?Math.log10(1+maxCited):1;
+  var must=$("mustIn").value.split(",").map(function(s){return s.trim().toLowerCase()}).filter(Boolean);
+  var excl=$("exclTerms").value.split(",").map(function(s){return s.trim().toLowerCase()}).filter(Boolean);
+
+  var visible=[];
+  var dynamicExcl=[];
+  state.candidates.forEach(function(j){
+    j.fit=(0.45*j.semN+0.30*j.kwN+0.25*j.topN);
+    j.prestige=maxCited?Math.min(1,Math.log10(1+j.citedness)/logMax):0.4;
+    j.speed=j.pubWeeks?Math.max(0,1-(j.pubWeeks-4)/52):0.45;
+    j.qInfo=resolveQuartile(j);
+    j.apcInfo=resolveApc(j);
+
+    var hay=(j.name+" "+j.publisher+" "+j.papers.map(function(x){return x.title}).join(" ")+" "+j.topics.join(" ")).toLowerCase();
+    var mustMiss=must.some(function(m){return hay.indexOf(m)<0});
+    j.total=(0.65*j.fit+0.25*j.prestige+0.10*j.speed)*(mustMiss?0.5:1);
+    if(excl.some(function(x){return hay.indexOf(x)>=0}))return;
+
+    if(j.fit<minFit)return;
+
+    // APC Mode filtering:
+    if(state.apcMode==="strict"&&j.tier!=="A"){
+      if(j.tier==="D")dynamicExcl.push({name:j.name,reason:"Paid OA ("+j.apcInfo.raw+")"});
+      return;
+    }
+    if(state.apcMode==="standard"&&j.tier==="D"){
+      dynamicExcl.push({name:j.name,reason:"Paid Gold OA ("+j.apcInfo.raw+") — switch to 'All incl. Paid OA' to view"});
+      return;
+    }
+
+    if(!skipQFilter&&state.qFilter!=="all"&&j.qInfo.q!==state.qFilter)return;
+    visible.push(j);
+  });
+
+  if(!skipQFilter){
+    state.dynamicExcluded=dynamicExcl;
+  }
+  return applySort(visible);
+}
+
+function highlight(text){
+  var terms=expandedTerms().slice(0,10).filter(function(x){return x.length>=3})
+    .sort(function(a,b){return b.length-a.length})
+    .map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")});
+  if(!terms.length)return esc(text);
+  return String(text==null?"":text).split(new RegExp("("+terms.join("|")+")","ig"))
+    .map(function(part,i){return i%2?"<mark>"+esc(part)+"</mark>":esc(part)}).join("");
+}
+
+function coverDataUri(j){
+  var hues=[168,205,222,145,260,18];
+  var h=0;
+  for(var i=0;i<(j.name||"").length;i++)h=(h*31+j.name.charCodeAt(i))%997;
+  var hue=hues[h%hues.length];
+  var abbr=(j.name||"JM").replace(/[^A-Za-z\s]/g,"").trim().split(/\s+/).filter(Boolean).slice(0,3).map(function(w){return w[0]}).join("").toUpperCase()||(j.name||"JM").slice(0,2).toUpperCase();
+  var qTag=(j.qInfo&&j.qInfo.q&&j.qInfo.q!=="—")?j.qInfo.q:(j.quartile||"OA");
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="136" height="188" viewBox="0 0 136 188">'
+    +'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0%" stop-color="hsl('+hue+',62%,34%)"/>'
+    +'<stop offset="100%" stop-color="hsl('+((hue+24)%360)+',58%,20%)"/>'
+    +'</linearGradient></defs>'
+    +'<rect width="136" height="188" fill="url(#g)"/>'
+    +'<rect x="10" y="10" width="116" height="168" rx="8" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>'
+    +'<text x="68" y="42" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.85)" text-anchor="middle">JOURNAL</text>'
+    +'<text x="68" y="96" font-family="Inter,sans-serif" font-size="34" font-weight="800" fill="#ffffff" text-anchor="middle">'+esc(abbr)+'</text>'
+    +'<rect x="26" y="132" width="84" height="24" rx="12" fill="rgba(0,0,0,0.28)"/>'
+    +'<text x="68" y="148" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">'+esc(qTag)+'</text>'
+    +'</svg>';
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+function journalLinksHtml(j){
+  var links=[];
+  var issn=j.issnL||(j.issn&&j.issn[0])||"";
+  if(j.homepage)links.push('<a href="'+esc(j.homepage)+'" target="_blank" rel="noopener">'+t("homepage")+' ↗</a>');
+  if(j.apcUrl)links.push('<a href="'+esc(j.apcUrl)+'" target="_blank" rel="noopener">'+t("apcPolicy")+' ↗</a>');
+  if(j.inDoaj&&issn)links.push('<a href="https://doaj.org/toc/'+encodeURIComponent(issn)+'" target="_blank" rel="noopener">'+t("doajP")+' ↗</a>');
+  if(issn)links.push('<a href="https://portal.issn.org/resource/ISSN/'+encodeURIComponent(issn)+'" target="_blank" rel="noopener">ISSN Portal ↗</a>');
+  var oaId=(j.id&&j.id.indexOf("https://openalex.org/")===0)?j.id:"";
+  if(oaId)links.push('<a href="'+esc(oaId)+'" target="_blank" rel="noopener">OpenAlex ↗</a>');
+  if(!links.length&&j.name)links.push('<a href="https://scholar.google.com/scholar?q='+encodeURIComponent('source:"'+j.name+'"')+'" target="_blank" rel="noopener">Google Scholar ↗</a>');
+  return links.length?'<div class="jlinks">'+links.join("")+'</div>':"";
+}
+
+/* ============ RENDERING ============ */
+function updateQuartileCounts(baseList){
+  var counts={all:baseList.length,Q1:0,Q2:0,Q3:0,Q4:0};
+  baseList.forEach(function(j){
+    var q=j.qInfo&&j.qInfo.q;
+    if(counts[q]!=null)counts[q]++;
+  });
+  ["all","Q1","Q2","Q3","Q4"].forEach(function(k){
+    var el=$("cnt-"+k);
+    if(el)el.textContent="("+counts[k]+")";
+  });
+
+  var qFull=I18N[state.lang].qFull;
+  var colors={Q1:"var(--q1)",Q2:"var(--q2)",Q3:"var(--q3)",Q4:"var(--q4)"};
+  var pills=["Q1","Q2","Q3","Q4"].map(function(q){
+    var active=state.qFilter===q?" active":"";
+    return '<button type="button" class="q-pill-stat'+active+'" data-quick-q="'+q+'">'
+      +'<span class="q-dot" style="background:'+colors[q]+'"></span>'
+      +'<span>'+esc(qFull[q])+'</span>'
+      +'<span style="color:var(--muted)">('+counts[q]+')</span>'
+    +'</button>';
+  }).join("");
+
+  var ov=$("qOverview");
+  ov.innerHTML='<div class="q-dist-pills"><span class="small" style="font-weight:700">'+t("qDistLabel")+'</span>'+pills+'</div>'
+    +(state.qFilter!=="all"?'<button type="button" class="btn small" data-quick-q="all">'+t("allQ")+' ('+counts.all+')</button>':'');
+
+  ov.querySelectorAll("[data-quick-q]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var targetQ=btn.getAttribute("data-quick-q");
+      state.qFilter=(state.qFilter===targetQ&&targetQ!=="all")?"all":targetQ;
+      $("qPills").querySelectorAll("button").forEach(function(x){
+        x.classList.toggle("on",x.getAttribute("data-q")===state.qFilter);
+      });
+      renderAll();
+    });
+  });
+}
+
+function renderAll(){
+  if(state.loading){
+    $("emptyHero").classList.add("hidden");
+    $("resultsSection").classList.remove("hidden");
+    $("listWrap").innerHTML='<div class="empty-hero"><h3>'+t("searching")+'</h3></div>';
+    return;
+  }
+  if(!state.candidates.length&&!state.hasSearched)return;
+
+  $("emptyHero").classList.add("hidden");
+  $("resultsSection").classList.remove("hidden");
+
+  var baseList=scoreCandidates(true);
+  updateQuartileCounts(baseList);
+
+  var list=scoreCandidates(false);
+  var q1Count=baseList.filter(function(j){return j.qInfo&&j.qInfo.q==="Q1"}).length;
+  var aCount=baseList.filter(function(j){return j.tier==="A"}).length;
+  var totalExcl=(state.excluded||[]).length+(state.dynamicExcluded||[]).length;
+
+  $("kpis").innerHTML=[
+    [t("kMatched"),list.length],
+    [t("kQ1"),q1Count],
+    [t("kA"),aCount],
+    [t("kShort"),shortItems().length]
+  ].map(function(k){return '<div class="kpi-item"><div class="v">'+k[1]+'</div><div class="l">'+esc(k[0])+'</div></div>'}).join("");
+
+  $("sortBy").value=state.sortBy;
+  $("sortDirBtn").textContent=state.sortDir==="desc"?"↓":"↑";
+  $("showExcludedBtn").textContent=(state.showExcluded?t("hideEx"):t("showEx"))+" ("+totalExcl+")";
+
+  var banners="";
+  if(state.isDemo)banners+='<div class="banner warn">DEMO Mode — Sample journals with updated 2025/2026 OA APC fees & Q1–Q4 quartiles. Toggle "All incl. Paid OA" in the sidebar to compare Paid Gold OA fees!</div>';
+  if(state.fallbackActive)banners+='<div class="banner info">OpenAlex semantic search returned nothing (quota, network or no match) — using Europe PMC + Crossref + DOAJ free search.</div>';
+  if(state.metricsFailed&&!state.isDemo)banners+='<div class="banner warn">'+t("metricsFail")+'</div>';
+  $("statusBanners").innerHTML=banners;
+
+  var wrap=$("listWrap");
+  if(!list.length&&state.view!=="short"){
+    wrap.innerHTML='<div class="empty-hero"><p>'+t("noRes")+'</p></div>';
+  }else if(state.view==="cards"){
+    wrap.innerHTML=list.map(cardHtml).join("");
+    bindCardActions(wrap);
+  }else if(state.view==="table"){
+    renderTable(wrap,list);
+  }else{
+    renderShort(wrap);
+  }
+  renderExcluded();
+}
+
+function qBadgeHtml(qInfo){
+  if(!qInfo||qInfo.q==="—")return '<span class="badge neutral">Q — (Unranked)</span>';
+  var cls="q-"+qInfo.q+(qInfo.verified?"":" q-est");
+  var qFull=I18N[state.lang].qFull[qInfo.q]||qInfo.q;
+  var prefix=qInfo.verified?"★ ":"≈ ";
+  var label=prefix+qFull+(qInfo.ifv?" · IF "+qInfo.ifv:"");
+  return '<span class="badge q-badge '+cls+'" title="'+esc(qInfo.src)+'">'+esc(label)+'</span>';
+}
+
+function apcBadgeHtml(apcInfo){
+  if(!apcInfo)return "";
+  var cls=apcInfo.status==="free"?"apc-free":(apcInfo.status==="paid"?"apc-paid":(apcInfo.status==="hybrid"?"apc-hybrid":"neutral"));
+  return '<span class="badge '+cls+'" title="'+esc(apcInfo.source)+'">APC: '+esc(apcInfo.raw)+'</span>';
+}
+
+function cardHtml(j,idx){
+  var starred=state.shortlist[j.id]?"on":"";
+  var tierCls=j.tier==="A"?"tierA":(j.tier==="B"?"tierB":(j.tier==="D"?"tierD":"tierC"));
+  var tierTxt=j.tier==="A"?t("tierA"):(j.tier==="B"?t("tierB"):(j.tier==="D"?t("tierD"):t("tierC")));
+  var qBorder=(j.qInfo&&j.qInfo.q&&j.qInfo.q!=="—")?(" q-border-"+j.qInfo.q):"";
+  var apcInfo=j.apcInfo||resolveApc(j);
+  var apcValCls=apcInfo.status==="free"?"free":(apcInfo.status==="paid"?"paid":(apcInfo.status==="hybrid"?"hybrid":""));
+  var papers=j.papers.slice(0,2).map(function(p){
+    return '<li>'+highlight(p.title)+' <span class="small">('+(p.year||"—")+')</span></li>';
+  }).join("");
+
+  return '<article class="jcard'+qBorder+'">'
+    +'<div class="jhead-row">'
+      +'<img class="jcover" src="'+coverDataUri(j)+'" alt="'+esc(j.name)+' cover" width="68" height="94">'
+      +'<div style="flex:1;min-width:0">'
+        +'<div class="jtop">'
+          +'<div style="min-width:0">'
+            +'<div style="display:flex;align-items:center;gap:8px">'
+              +'<span class="small" style="font-weight:700">#'+(idx+1)+'</span>'
+              +(j.homepage?'<a class="jtitle" href="'+esc(j.homepage)+'" target="_blank" rel="noopener">'+esc(j.name)+' ↗</a>':'<span class="jtitle">'+esc(j.name)+'</span>')
+            +'</div>'
+            +'<div class="jmeta">'+esc(j.publisher||"Independent / Society")+(j.issnL?' · ISSN '+esc(j.issnL):'')+'</div>'
+          +'</div>'
+          +'<div style="display:flex;align-items:center;gap:6px">'
+            +'<div class="score-pill"><div class="num">'+Math.round(j.total*100)+'</div><div class="lbl">'+t("total")+'</div></div>'
+            +'<button type="button" class="star '+starred+'" data-star="'+esc(j.id)+'" aria-label="Shortlist">★</button>'
+          +'</div>'
+        +'</div>'
+        +'<div class="badges">'
+          +qBadgeHtml(j.qInfo)
+          +'<span class="badge '+tierCls+'">'+esc(tierTxt)+'</span>'
+          +apcBadgeHtml(apcInfo)
+        +'</div>'
+        +journalLinksHtml(j)
+      +'</div>'
+    +'</div>'
+    +'<div class="metrics-row">'
+      +'<div class="m-box"><div class="ml">'+t("apcFeeL")+'</div><div class="mv '+apcValCls+'">'+esc(apcInfo.raw)+'</div></div>'
+      +'<div class="m-box"><div class="ml">'+t("fit")+'</div><div class="mv">'+Math.round(j.fit*100)+'%</div></div>'
+      +'<div class="m-box"><div class="ml">'+t("proxy")+'</div><div class="mv">'+(j.citedness?j.citedness.toFixed(2):"—")+'</div></div>'
+      +'<div class="m-box"><div class="ml">h-index</div><div class="mv">'+(j.hIndex!=null?j.hIndex:"—")+'</div></div>'
+      +'<div class="m-box"><div class="ml">'+t("pubTime")+'</div><div class="mv">'+(j.pubWeeks?j.pubWeeks+' wks':"—")+'</div></div>'
+    +'</div>'
+    +(papers?'<div class="papers-box"><strong style="font-size:.75rem;color:var(--muted)">'+t("evPapers")+'</strong><ul>'+papers+'</ul></div>':'')
+    +'<div class="card-foot">'
+      +'<div style="display:flex;gap:5px;flex-wrap:wrap">'+j.topics.slice(0,3).map(function(tp){return '<span class="badge neutral">'+esc(tp)+'</span>'}).join("")+'</div>'
+      +'<div style="display:flex;gap:6px">'
+        +'<button type="button" class="btn small" data-detail="'+esc(j.id)+'">'+t("details")+'</button>'
+        +'<button type="button" class="btn small" data-cover="'+esc(j.id)+'">'+t("coverBtn")+'</button>'
+      +'</div>'
+    +'</div>'
+  +'</article>';
+}
+
+function renderTable(wrap,list){
+  function thHtml(key,label){
+    var active=state.sortBy===key;
+    var arrow=active?(state.sortDir==="desc"?" ↓":" ↑"):"";
+    return '<th class="sortable'+(active?' active-sort':'')+'" data-th-sort="'+key+'">'+esc(label)+arrow+'</th>';
+  }
+  var rows=list.map(function(j,i){
+    var apcInfo=j.apcInfo||resolveApc(j);
+    return '<tr>'
+      +'<td>'+(i+1)+'</td>'
+      +'<td><strong>'+esc(j.name)+'</strong><br><span class="small">'+esc(j.publisher||"")+'</span></td>'
+      +'<td>'+qBadgeHtml(j.qInfo)+'</td>'
+      +'<td>'+apcBadgeHtml(apcInfo)+'</td>'
+      +'<td><strong>'+Math.round(j.total*100)+'</strong></td>'
+      +'<td>'+Math.round(j.fit*100)+'%</td>'
+      +'<td>'+(j.citedness?j.citedness.toFixed(2):"—")+'</td>'
+      +'<td><button type="button" class="btn small" data-detail="'+esc(j.id)+'">'+t("details")+'</button></td>'
+    +'</tr>';
+  }).join("");
+  wrap.innerHTML='<div style="overflow-x:auto"><table class="res-table"><thead><tr>'
+    +'<th>#</th>'
+    +thHtml("name","Journal")
+    +thHtml("quartile","Quartile")
+    +thHtml("apc","APC Fee")
+    +thHtml("total","Score")
+    +thHtml("fit","Fit")
+    +thHtml("citedness","Proxy")
+    +'<th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+
+  wrap.querySelectorAll("[data-th-sort]").forEach(function(th){
+    th.addEventListener("click",function(){
+      var key=th.getAttribute("data-th-sort");
+      if(state.sortBy===key){
+        state.sortDir=(state.sortDir==="desc"?"asc":"desc");
+      }else{
+        state.sortBy=key;
+        state.sortDir="desc";
+      }
+      renderAll();
+    });
+  });
+  bindCardActions(wrap);
+}
+
+function renderShort(wrap){
+  scoreCandidates(true);
+  var items=shortItems();
+  if(!items.length){wrap.innerHTML='<div class="empty-hero"><p>'+t("shortEmpty")+'</p></div>';return}
+  items.forEach(function(j){j.qInfo=resolveQuartile(j);j.apcInfo=resolveApc(j)});
+  applySort(items);
+  wrap.innerHTML=items.map(cardHtml).join("");
+  bindCardActions(wrap);
+}
+
+function renderExcluded(){
+  var w=$("excludedWrap");
+  if(!state.showExcluded){w.classList.add("hidden");return}
+  w.classList.remove("hidden");
+  var allEx=(state.excluded||[]).concat(state.dynamicExcluded||[]);
+  w.innerHTML='<div class="jcard" style="margin-top:16px"><h4 style="margin:0 0 8px">'+t("showEx")+' ('+allEx.length+')</h4>'
+    +(allEx.length?allEx.map(function(e){return '<div class="small" style="padding:5px 0;border-bottom:1px solid var(--line)"><strong>'+esc(e.name)+'</strong> — '+esc(e.reason)+'</div>'}).join(""):'<p class="small">—</p>')
+    +'</div>';
+}
+
+function bindCardActions(root){
+  root.querySelectorAll("[data-star]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-star");
+      if(state.shortlist[id])delete state.shortlist[id];else state.shortlist[id]={note:"",j:findJournal(id)};
+      store.set("jmz_short",JSON.stringify(state.shortlist));
+      renderAll();
+    });
+  });
+  root.querySelectorAll("[data-detail]").forEach(function(b){
+    b.addEventListener("click",function(){openDrawer(b.getAttribute("data-detail"))});
+  });
+  root.querySelectorAll("[data-cover]").forEach(function(b){
+    b.addEventListener("click",function(){openCover(b.getAttribute("data-cover"))});
+  });
+}
+
+/* ============ DRAWER: Q1-Q4 & APC FEE VERIFICATION ============ */
+function openDrawer(id){
+  var j=findJournal(id);if(!j)return;
+  $("dTitle").textContent=j.name;
+  $("dSub").textContent=(j.publisher||"")+(j.issnL?" · ISSN "+j.issnL:"");
+  var m=state.manual[j.id]||{};
+  var issn=j.issnL||(j.issn&&j.issn[0])||"";
+  var apcInfo=resolveApc(j);
+
+  var html='<div class="badges" style="margin:12px 0">'+qBadgeHtml(resolveQuartile(j))+apcBadgeHtml(apcInfo)+'</div>'
+    +'<div style="display:flex;gap:12px;margin-bottom:14px;font-size:.84rem;flex-wrap:wrap">'
+      +(j.homepage?'<a href="'+esc(j.homepage)+'" target="_blank" rel="noopener">'+t("homepage")+' ↗</a>':'')
+      +(j.apcUrl?'<a href="'+esc(j.apcUrl)+'" target="_blank" rel="noopener">'+t("apcPolicy")+' ↗</a>':'')
+      +(j.inDoaj&&issn?'<a href="https://doaj.org/toc/'+encodeURIComponent(issn)+'" target="_blank" rel="noopener">'+t("doajP")+' ↗</a>':'')
+    +'</div>'
+    +'<div style="background:var(--surface2);padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:.82rem">'
+      +'<strong style="display:block;margin-bottom:4px">'+t("doajIntel")+'</strong>'
+      +'<div>APC Fee: <strong>'+esc(apcInfo.raw)+'</strong> <span class="small">('+esc(apcInfo.source)+')</span></div>'
+      +(j.apcPrices&&j.apcPrices.length?'<div class="small" style="margin-top:3px">OpenAlex list: '+j.apcPrices.map(function(p){return esc(fmtMoney(p.price,p.currency))}).join(" · ")+'</div>':'')
+    +'</div>'
+    +'<div style="background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--line);margin-bottom:16px">'
+      +'<h4 style="margin:0 0 8px;font-size:.88rem">'+t("manualQ")+' · '+t("manualIF")+' · '+t("apcFeeL")+'</h4>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+        +'<div><label class="fl">Quartile</label><select id="mQv"><option value="">—</option><option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></div>'
+        +'<div><label class="fl">Impact Factor</label><input type="text" id="mIFv" placeholder="e.g. 5.4"></div>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+        +'<div><label class="fl">'+t("manualApc")+'</label><input type="number" id="mApcUsd" min="0" step="10" placeholder="e.g. 0 or 2950"></div>'
+        +'<div><label class="fl">'+t("manualApcNote")+'</label><input type="text" id="mApcNote" placeholder="e.g. $2,950 OA"></div>'
+      +'</div>'
+      +'<label class="fl">'+t("srcL")+'</label><input type="text" id="mSrc" placeholder="JCR 2025 / Journal APC page">'
+      +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
+        +'<button type="button" class="btn small primary" id="mApply">'+t("apply")+'</button>'
+        +(state.gemKey?'<button type="button" class="btn small" id="gemBtn">'+t("verifyGem")+'</button>':'')
+      +'</div>'
+    +'</div>'
+    +'<h4 style="margin:0 0 6px;font-size:.88rem">'+t("evPapers")+'</h4>'
+    +'<ul style="padding-left:18px;font-size:.84rem">'+j.papers.map(function(p){return '<li style="margin:4px 0">'+highlight(p.title)+' ('+(p.year||"—")+')</li>'}).join("")+'</ul>';
+
+  $("dBody").innerHTML=html;
+  $("mQv").value=m.q||(j.gemini&&j.gemini.q)||j.quartile||"";
+  $("mIFv").value=m.ifv||(j.gemini&&j.gemini.ifv)||j.ifv||"";
+  $("mApcUsd").value=(m.apcUsd!==""&&m.apcUsd!=null)?m.apcUsd:(apcInfo.usd!=null?apcInfo.usd:"");
+  $("mApcNote").value=m.apcNote||"";
+  $("mSrc").value=m.src||(j.gemini&&j.gemini.src)||"";
+
+  $("mApply").addEventListener("click",function(){
+    var apcVal=$("mApcUsd").value.trim();
+    state.manual[j.id]={
+      q:$("mQv").value,
+      ifv:$("mIFv").value.trim(),
+      apcUsd:apcVal===""?"":Number(apcVal),
+      apcNote:$("mApcNote").value.trim(),
+      src:$("mSrc").value.trim()
+    };
+    store.set("jmz_manual",JSON.stringify(state.manual));
+    toast(t("saved"));renderAll();openDrawer(j.id);
+  });
+  var gb=$("gemBtn");
+  if(gb)gb.addEventListener("click",function(){verifyGemini(j)});
+  $("drawer").classList.add("show");
+}
+
+function verifyGemini(j){
+  toast(t("searching"));
+  var prompt='Look up the latest Journal Citation Reports Impact Factor, JIF quartile (Q1, Q2, Q3, or Q4), and current Article Processing Charge (APC) in USD for the journal "'+j.name+'" (ISSN '+(j.issnL||"")+'). Return ONLY JSON: {"impactFactor": number|null, "quartile": "Q1"|"Q2"|"Q3"|"Q4"|null, "apcUsd": number|null, "apcNote": "short string e.g. $2,950 OA or $0 Diamond OA", "source": "short citation"}';
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key="+encodeURIComponent(state.gemKey),{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],tools:[{google_search:{}}]})
+  })
+  .then(function(r){return r.json()})
+  .then(function(data){
+    var raw=(((data.candidates||[])[0]||{}).content||{parts:[]}).parts.map(function(x){return x.text||""}).join("");
+    var mm=raw.match(/\{[\s\S]*\}/);if(!mm)throw 0;
+    var parsed=JSON.parse(mm[0]);
+    j.gemini={ifv:parsed.impactFactor,q:parsed.quartile,apcUsd:parsed.apcUsd,apcNote:parsed.apcNote,src:parsed.source};
+    toast(t("saved"));renderAll();openDrawer(j.id);
+  })
+  .catch(function(){toast("Gemini verification failed — enter manually")});
+}
+
+function openCover(id){
+  var sel=$("coverJournal");sel.innerHTML="";
+  var pool=state.candidates.slice();
+  shortItems().forEach(function(x){if(!pool.some(function(c){return c.id===x.id}))pool.push(x)});
+  pool.forEach(function(j){
+    var o=document.createElement("option");o.value=j.id;o.textContent=j.name;
+    if(j.id===id)o.selected=true;sel.appendChild(o);
+  });
+  genCover();$("coverModal").classList.add("show");
+}
+function genCover(){
+  var j=findJournal($("coverJournal").value)||state.candidates[0];
+  if(!j)return;
+  var title=$("mTitle").value.trim(),abs=$("mAbstract").value.trim().slice(0,450);
+  var apcLine=(j.tier==="D")?"We acknowledge the journal's Open Access publication policy.":"We submit via the zero-APC route.";
+  if($("coverLang").value==="zh"){
+    var zhApc=(j.tier==="D")?"本團隊知悉並同意貴刊之開放取用出版規範。":"並採免 APC 路徑送審。";
+    $("coverText").value="敬啟者：\n\n茲附上稿件"+(title?"《"+title+"》":"")+"，擬投稿至《"+j.name+"》。本研究與貴刊範疇高度契合，且貴刊近期已發表多篇相關研究。\n\n摘要節錄：\n"+abs+"\n\n本稿未曾發表且未一稿多投，全體作者均同意投稿，"+zhApc+"\n\n敬祝 研安\n通訊作者 敬上";
+  }else{
+    $("coverText").value="Dear Editor,\n\nPlease consider our manuscript"+(title?', "'+title+'"':"")+" for publication in "+j.name+". Our work aligns closely with the journal's scope and recent publications.\n\nAbstract excerpt:\n"+abs+"\n\nThis manuscript is original, unpublished, and not under consideration elsewhere. "+apcLine+"\n\nSincerely,\nCorresponding Author";
+  }
+}
+
+/* ============ FAST PARALLEL SEARCH ENGINE ============ */
+function diagLog(ep,st,cnt,err,ms){
+  state.diagnostics.push({t:new Date().toISOString().slice(11,19),ep:ep,st:st,cnt:cnt,ms:ms||0,err:err||""});
+  if(state.diagnostics.length>50)state.diagnostics.shift();
+  var el=$("diagLog");
+  if(el)el.textContent=state.diagnostics.map(function(d){return d.t+" · "+d.st+" · "+d.ms+"ms · n="+d.cnt+" · "+d.ep+(d.err?" ("+d.err+")":"")}).join("\n");
+}
+var inFlight=new Map();
+async function fetchRetry(url,opts){
+  opts=opts||{};var label=opts.label||url.slice(0,60),timeoutMs=opts.timeout||10000;
+  if(inFlight.has(url))return inFlight.get(url);
+  var p=(async function(){
+    var t0=Date.now(),ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},timeoutMs);
+    try{
+      var r=await fetch(url,{signal:ctrl.signal});clearTimeout(timer);
+      if(!r.ok){var txt="";try{txt=await r.text()}catch(e){}var err=new Error("HTTP "+r.status);err.status=r.status;err.isBudget=/insufficient budget/i.test(txt);throw err}
+      var data=await r.json();
+      diagLog(label,200,(data.results?data.results.length:"—"),"",Date.now()-t0);
+      return data;
+    }catch(e){
+      clearTimeout(timer);
+      diagLog(label,e.status||"ERR",0,e.message,Date.now()-t0);
+      throw e;
+    }
+  })().finally(function(){inFlight.delete(url)});
+  inFlight.set(url,p);return p;
+}
+
+function oaUrl(u){return state.oaKey?(u+(u.indexOf("?")>=0?"&":"?")+"api_key="+encodeURIComponent(state.oaKey)):u}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return "h"+Math.abs(h)}
+function cacheGet(k){try{var o=JSON.parse(localStorage.getItem("jmz4_"+k));return(o&&Date.now()-o.ts<7*864e5)?o.data:null}catch(e){return null}}
+function cacheSet(k,d){try{localStorage.setItem("jmz4_"+k,JSON.stringify({ts:Date.now(),data:d}))}catch(e){}}
+
+/* Enhanced DOAJ parser: captures APC price, currency, and official APC policy URL */
+function parseDoajBibjson(b){
+  b=b||{};var issns=[];if(b.pissn)issns.push(b.pissn);if(b.eissn)issns.push(b.eissn);
+  if(Array.isArray(b.identifier))b.identifier.forEach(function(i){if(i&&i.id&&issns.indexOf(i.id)<0)issns.push(i.id)});
+  var maxEntry=(b.apc&&Array.isArray(b.apc.max)&&b.apc.max[0])?b.apc.max[0]:null;
+  return{
+    title:b.title||"",
+    issn:issns,
+    hasApc:(b.apc&&typeof b.apc.has_apc==="boolean")?b.apc.has_apc:null,
+    maxApc:maxEntry?maxEntry.price:null,
+    apcCurrency:maxEntry?(maxEntry.currency||"USD"):"USD",
+    apcUrl:(b.apc&&b.apc.url)?b.apc.url:"",
+    weeks:(typeof b.publication_time_weeks==="number")?b.publication_time_weeks:null
+  };
+}
+
+async function addDoajByIssn(map,issns){
+  var need=issns.filter(function(c,i){return c&&issns.indexOf(c)===i&&!map[c.toLowerCase()]});
+  for(var i=0;i<need.length;i+=20){
+    var q=need.slice(i,i+20).map(function(c){return "issn:"+c}).join(" OR ");
+    try{
+      var d=await fetchRetry("https://doaj.org/api/search/journals/"+encodeURIComponent(q)+"?page=1&pageSize=100",{label:"DOAJ ISSN",timeout:9000});
+      (d.results||[]).forEach(function(item){
+        var rec=parseDoajBibjson(item.bibjson);
+        rec.issn.forEach(function(c){map[c.toLowerCase()]=rec});
+      });
+    }catch(e){}
+  }
+}
+
+/* Enhanced APC Tier + Fee Classifier */
+function classifyTier(src,doaj){
+  var apcUsd=(typeof src.apc_usd==="number"&&src.apc_usd>0)?src.apc_usd:null;
+  var apcPrices=Array.isArray(src.apc_prices)?src.apc_prices:[];
+  var firstPrice=apcPrices[0]||null;
+  var apcAmount=apcUsd||(doaj&&doaj.maxApc)||(firstPrice&&firstPrice.price)||null;
+  var apcCurrency=apcUsd?"USD":((doaj&&doaj.maxApc&&doaj.apcCurrency)||(firstPrice&&firstPrice.currency)||"USD");
+  var apcSource=(doaj&&doaj.maxApc)?"DOAJ":(apcUsd?"OpenAlex apc_usd":(firstPrice?"OpenAlex apc_prices":""));
+  var apcUrl=(doaj&&doaj.apcUrl)||"";
+  var isOA=src.is_oa;
+
+  if(doaj&&doaj.hasApc===false){
+    return{tier:"A",reason:"DOAJ has_apc=false",hybrid:false,apcUsd:0,apcAmount:0,apcCurrency:"USD",apcSource:"DOAJ",apcUrl:apcUrl,apcPrices:apcPrices};
+  }
+  if(doaj&&doaj.hasApc===true){
+    if(isOA===false){
+      return{tier:"B",reason:"Hybrid — subscription route free",hybrid:true,apcUsd:apcUsd,apcAmount:apcAmount,apcCurrency:apcCurrency,apcSource:apcSource,apcUrl:apcUrl,apcPrices:apcPrices};
+    }
+    return{tier:"D",reason:"DOAJ paid OA ("+fmtMoney(apcAmount,apcCurrency)+")",hybrid:false,apcUsd:apcUsd,apcAmount:apcAmount,apcCurrency:apcCurrency,apcSource:apcSource,apcUrl:apcUrl,apcPrices:apcPrices};
+  }
+  if(apcAmount&&apcAmount>0){
+    if(isOA===false){
+      return{tier:"B",reason:"Hybrid — subscription route free ("+fmtMoney(apcAmount,apcCurrency)+" OA)",hybrid:true,apcUsd:apcUsd,apcAmount:apcAmount,apcCurrency:apcCurrency,apcSource:apcSource,apcUrl:apcUrl,apcPrices:apcPrices};
+    }
+    if(isOA===true){
+      return{tier:"D",reason:"Paid Gold OA ("+fmtMoney(apcAmount,apcCurrency)+")",hybrid:false,apcUsd:apcUsd,apcAmount:apcAmount,apcCurrency:apcCurrency,apcSource:apcSource,apcUrl:apcUrl,apcPrices:apcPrices};
+    }
+  }
+  return isOA===false
+    ?{tier:"B",reason:"Subscription journal",hybrid:false,apcUsd:null,apcAmount:null,apcCurrency:"USD",apcSource:"OpenAlex is_oa=false",apcUrl:apcUrl,apcPrices:apcPrices}
+    :{tier:"C",reason:"Verify APC status",hybrid:false,apcUsd:null,apcAmount:null,apcCurrency:"USD",apcSource:"",apcUrl:apcUrl,apcPrices:apcPrices};
+}
+
+async function runSearch(forceFresh){
+  var abs=$("mAbstract").value.trim();
+  if(abs.length<60){toast(t("needAbs"));$("mAbstract").focus();return}
+  if(state.loading)return;
+  if(state.kwPending){clearTimeout(state.kwPending);state.kwPending=null;refreshExtraction()}
+
+  state.hasSearched=true;state.loading=true;state.isDemo=false;state.fallbackActive=false;state.metricsFailed=false;
+  var myToken=++state.searchToken;
+  $("searchBtn").disabled=true;
+  $("progress").textContent=t("searching");$("progress").classList.remove("hidden");
+  renderAll();
+
+  var title=$("mTitle").value.trim();
+  var yr=+$("yearSel").value;
+  var cKey=hashStr(title+"|"+abs+"|"+yr+"|"+state.keywords.join(","));
+  var cached=forceFresh?null:cacheGet(cKey);
+
+  try{
+    var payload=cached;
+    if(!payload){
+      var semText=((title+" "+abs).replace(/\s+/g," ").trim()).slice(0,1400);
+      var yFilter=yr>0?("publication_year:>"+(yr-1)+","):"";
+      var semResults=[],doajMap={};
+
+      var semTask=(async function(){
+        try{
+          var u=oaUrl("https://api.openalex.org/works?search.semantic="+encodeURIComponent(semText)+"&filter="+yFilter+"type:article&per-page=50&select=id,title,publication_year,relevance_score,primary_location,topics,doi");
+          var d=await fetchRetry(u,{label:"OpenAlex Semantic",timeout:14000});
+          semResults=d.results||[];
+        }catch(e){}
+      })();
+
+      var doajTask=(async function(){
+        var qs=state.keywords.slice(0,3);
+        await Promise.all(qs.map(async function(q){
+          try{
+            var d=await fetchRetry("https://doaj.org/api/search/journals/"+encodeURIComponent(q)+"?page=1&pageSize=20",{label:"DOAJ "+q,timeout:7000});
+            (d.results||[]).forEach(function(item){
+              var rec=parseDoajBibjson(item.bibjson);
+              rec.issn.forEach(function(c){doajMap[c.toLowerCase()]=rec});
+              if(rec.title)doajMap["t:"+rec.title.toLowerCase()]=rec;
+            });
+          }catch(e){}
+        }));
+      })();
+
+      await Promise.all([semTask,doajTask]);
+      if(myToken!==state.searchToken)return;
+
+      if(!semResults.length){
+        state.fallbackActive=true;
+        var qStr=state.keywords.slice(0,4).map(function(k){return 'TITLE_ABS:"'+k+'"'}).join(" OR ")||'TITLE_ABS:"research"';
+        var epItems=[],crItems=[];
+        var epDateFilter=yr>0?" AND FIRST_PDATE:["+yr+"-01-01 TO 3000-01-01]":"";
+        var crDateFilter=yr>0?",from-pub-date:"+yr+"-01-01":"";
+        await Promise.all([
+          fetchRetry("https://www.ebi.ac.uk/europepmc/webservices/rest/search?query="+encodeURIComponent("("+qStr+")"+epDateFilter)+"&format=json&pageSize=45&resultType=lite",{label:"EuropePMC",timeout:10000})
+            .then(function(d){epItems=(d.resultList&&d.resultList.result)||[]}).catch(function(){}),
+          fetchRetry("https://api.crossref.org/works?query.bibliographic="+encodeURIComponent((title+" "+state.keywords.slice(0,5).join(" ")).slice(0,250))+"&filter=type:journal-article"+crDateFilter+"&rows=45&select=title,container-title,ISSN,published,DOI,score,subject",{label:"Crossref",timeout:10000})
+            .then(function(d){crItems=(d.message&&d.message.items)||[]}).catch(function(){})
+        ]);
+        if(!epItems.length&&!crItems.length)throw new Error("no results from any source (check connection)");
+        payload={mode:"free",ep:epItems,cr:crItems,doaj:doajMap};
+      }else{
+        payload={mode:"oa",sem:semResults,doaj:doajMap};
+      }
+      cacheSet(cKey,payload);
+    }
+
+    if(payload.mode==="free"){
+      state.fallbackActive=true;
+      await fuseFree(payload,myToken);
+    }else{
+      await fuseOpenAlex(payload,myToken);
+    }
+  }catch(e){
+    toast("Search error: "+(e.message||"failed"));
+  }finally{
+    if(myToken===state.searchToken){
+      state.loading=false;$("searchBtn").disabled=false;$("progress").classList.add("hidden");
+      renderAll();
+    }
+  }
+}
+
+async function fuseOpenAlex(payload,token){
+  var bySrc={},order=[],msTopics={};
+  (payload.sem||[]).forEach(function(w){
+    var src=w.primary_location&&w.primary_location.source;
+    if(!src||!src.id||(src.type&&src.type!=="journal"))return;
+    var key=src.issn_l||src.id;
+    if(!bySrc[key]){
+      bySrc[key]={id:src.id,issnL:src.issn_l||"",name:src.display_name||"",publisher:src.host_organization_name||"",homepage:"",isOA:!!src.is_oa,inDoaj:!!src.is_in_doaj,semScore:0,kwScore:0,papers:[],topicVec:{},topicNames:{},citedness:0,hIndex:null};
+      order.push(key);
+    }
+    var e=bySrc[key],rel=w.relevance_score||0.5;
+    e.semScore+=rel*recencyWeight(w.publication_year);
+    if(e.papers.length<4)e.papers.push({title:w.title||"",year:w.publication_year||"",doi:w.doi||""});
+    (w.topics||[]).forEach(function(tp){
+      if(!tp||!tp.display_name)return;
+      e.topicVec[tp.display_name]=(e.topicVec[tp.display_name]||0)+(tp.score||0.3);
+      e.topicNames[tp.display_name]=1;
+      msTopics[tp.display_name]=(msTopics[tp.display_name]||0)+(tp.score||0.3);
+    });
+  });
+
+  var ids=order.map(function(k){return bySrc[k].id.replace("https://openalex.org/","")}).slice(0,50);
+  var details={};
+  if(ids.length){
+    try{
+      var sd=await fetchRetry(oaUrl("https://api.openalex.org/sources?filter=openalex_id:"+encodeURIComponent(ids.join("|"))+"&per-page=50"),{label:"OA Sources",timeout:11000});
+      (sd.results||[]).forEach(function(s){details[s.id]=s});
+    }catch(e){}
+  }
+
+  var missing=order.filter(function(k){return !details[bySrc[k].id]&&bySrc[k].issnL});
+  if(missing.length){
+    var found=await fetchSourcesByIssn(missing.map(function(k){return bySrc[k].issnL}));
+    missing.forEach(function(k){var src=found.map[normIssn(bySrc[k].issnL)];if(src)details[bySrc[k].id]=src});
+  }
+
+  var all=[];order.forEach(function(k){var d=details[bySrc[k].id]||{};all=all.concat(d.issn||[bySrc[k].issnL])});
+  await addDoajByIssn(payload.doaj,all);
+
+  var maxSem=0.001;order.forEach(function(k){if(bySrc[k].semScore>maxSem)maxSem=bySrc[k].semScore});
+  var cands=[],excl=[];
+  order.forEach(function(k){
+    var e=bySrc[k],det=details[e.id]||{};
+    if(det.is_suspected_hijacked){excl.push({name:e.name,reason:"Suspected hijacked journal"});return}
+    e.homepage=det.homepage_url||"";
+    e.citedness=(det.summary_stats&&det.summary_stats["2yr_mean_citedness"])||0;
+    e.hIndex=(det.summary_stats&&det.summary_stats.h_index)||null;
+    if(typeof det.is_oa==="boolean")e.isOA=det.is_oa;
+    var issns=det.issn||(e.issnL?[e.issnL]:[]);
+    e.issn=issns;
+    var dj=null;issns.forEach(function(c){if(!dj&&payload.doaj[c.toLowerCase()])dj=payload.doaj[c.toLowerCase()]});
+    if(!dj&&payload.doaj["t:"+e.name.toLowerCase()])dj=payload.doaj["t:"+e.name.toLowerCase()];
+
+    var cls=classifyTier({apc_usd:det.apc_usd,apc_prices:det.apc_prices,is_oa:e.isOA},dj);
+    e.tier=cls.tier;e.hybrid=cls.hybrid;
+    e.apcUsd=cls.apcUsd;e.apcAmount=cls.apcAmount;e.apcCurrency=cls.apcCurrency;
+    e.apcSource=cls.apcSource;e.apcUrl=cls.apcUrl;e.apcPrices=cls.apcPrices;
+    e.inDoaj=!!dj||e.inDoaj;e.pubWeeks=dj?dj.weeks:null;
+    e.semN=e.semScore/maxSem;e.kwN=e.semN*0.9;e.topN=cosine(msTopics,e.topicVec);
+    e.topics=Object.keys(e.topicNames).slice(0,4);
+    cands.push(e);
+  });
+  if(token!==state.searchToken)return;
+  state.candidates=cands;state.excluded=excl;
+}
+
+async function fuseFree(payload,token){
+  var byKey={},order=[];
+  function ensure(name,issn){
+    if(!name)return null;
+    var k=(issn||name).toLowerCase();
+    if(!byKey[k]){byKey[k]={id:"free-"+k,issnL:issn||"",name:name,publisher:"",homepage:"",isOA:null,inDoaj:false,semScore:0,kwScore:0,papers:[],topicVec:{},topicNames:{},citedness:0,hIndex:null};order.push(k)}
+    return byKey[k];
+  }
+  (payload.ep||[]).forEach(function(it,i){
+    var issn=(it.journalIssn||"").split(";")[0].trim();
+    var e=ensure(it.journalTitle,issn);if(!e)return;
+    e.semScore+=(1/(1+i*0.08))*recencyWeight(+it.pubYear);
+    if(e.papers.length<4)e.papers.push({title:it.title||"",year:it.pubYear||""});
+  });
+  (payload.cr||[]).forEach(function(it){
+    var name=(it["container-title"]&&it["container-title"][0])||"";
+    var issn=(it.ISSN&&it.ISSN[0])||"";
+    var e=ensure(name,issn);if(!e)return;
+    e.semScore+=0.5;
+    if(it.title&&it.title[0]&&e.papers.length<4)e.papers.push({title:it.title[0],year:""});
+    (it.subject||[]).slice(0,3).forEach(function(s){e.topicNames[s]=1});
+  });
+  await addDoajByIssn(payload.doaj,order.map(function(k){return byKey[k].issnL}));
+  var found=await fetchSourcesByIssn(order.map(function(k){return byKey[k].issnL}));
+  var oaMap={};
+  order.forEach(function(k){
+    var e=byKey[k],src=found.map[normIssn(e.issnL)];
+    if(!src)return;
+    oaMap[k]=src;
+    e.citedness=(src.summary_stats&&src.summary_stats["2yr_mean_citedness"])||0;
+    e.hIndex=(src.summary_stats&&src.summary_stats.h_index)||null;
+    e.issn=src.issn||[e.issnL];
+    e.publisher=e.publisher||src.host_organization_name||"";
+    e.homepage=e.homepage||src.homepage_url||"";
+    if(typeof src.is_oa==="boolean")e.isOA=src.is_oa;
+  });
+  state.metricsFailed=found.failed;
+  var maxSem=0.001;order.forEach(function(k){if(byKey[k].semScore>maxSem)maxSem=byKey[k].semScore});
+  var cands=[],excl=[];
+  order.forEach(function(k){
+    var e=byKey[k],src=oaMap[k]||{};
+    var dj=payload.doaj[e.issnL.toLowerCase()]||payload.doaj["t:"+e.name.toLowerCase()];
+    var cls=classifyTier({apc_usd:src.apc_usd,apc_prices:src.apc_prices,is_oa:e.isOA},dj);
+    e.tier=cls.tier;e.hybrid=cls.hybrid;
+    e.apcUsd=cls.apcUsd;e.apcAmount=cls.apcAmount;e.apcCurrency=cls.apcCurrency;
+    e.apcSource=cls.apcSource;e.apcUrl=cls.apcUrl;e.apcPrices=cls.apcPrices;
+    e.inDoaj=!!dj;e.pubWeeks=dj?dj.weeks:null;
+    e.semN=e.semScore/maxSem;e.kwN=e.semN;e.topN=0.65;
+    e.topics=Object.keys(e.topicNames).slice(0,4);
+    cands.push(e);
+  });
+  if(token!==state.searchToken)return;
+  state.candidates=cands;state.excluded=excl;
+}
+
+/* ============ DEMO DATA WITH UPDATED OA APC FEES & Q1-Q4 ============ */
+function loadDemo(){
+  state.searchToken++;
+  state.isDemo=true;state.hasSearched=true;state.loading=false;state.fallbackActive=false;
+  $("searchBtn").disabled=false;$("progress").classList.add("hidden");
+  state.candidates=[
+    {id:"d1",name:"Science of the Total Environment",publisher:"Elsevier",issnL:"0048-9697",homepage:"https://www.sciencedirect.com/journal/science-of-the-total-environment",apcUrl:"https://www.sciencedirect.com/journal/science-of-the-total-environment/publish/open-access-options",tier:"B",hybrid:true,apcUsd:3990,apcCurrency:"USD",apcSource:"Elsevier 2025/2026 Hybrid OA",quartile:"Q1",ifv:"8.2",citedness:8.4,hIndex:317,pubWeeks:9,semN:0.95,kwN:0.90,topN:0.92,topics:["Environmental Science","Toxicology","Microplastics"],papers:[{title:"Polystyrene microplastics induce neurodevelopmental toxicity in zebrafish embryos",year:2025},{title:"Nanoplastic leachates disrupt mitochondrial function in Danio rerio larvae",year:2024}]},
+    {id:"d2",name:"Beilstein Journal of Nanotechnology",publisher:"Beilstein-Institut",issnL:"2190-4286",homepage:"https://www.beilstein-journals.org/bjnano",apcUrl:"https://www.beilstein-journals.org/bjnano/about",tier:"A",hybrid:false,inDoaj:true,apcUsd:0,apcCurrency:"USD",apcSource:"DOAJ Diamond OA ($0)",quartile:"Q2",ifv:"2.9",citedness:2.85,hIndex:92,pubWeeks:11,semN:0.84,kwN:0.78,topN:0.80,topics:["Nanotoxicology","Materials Science","Diamond OA"],papers:[{title:"Size-dependent uptake of polystyrene nanoplastics in zebrafish embryos",year:2025}]},
+    {id:"d3",name:"Ecotoxicology",publisher:"Springer",issnL:"0963-9292",homepage:"https://link.springer.com/journal/10646",apcUrl:"https://link.springer.com/journal/10646/how-to-publish-with-us",tier:"B",hybrid:true,apcUsd:3590,apcCurrency:"USD",apcSource:"Springer Hybrid OA",quartile:"Q2",ifv:"2.7",citedness:2.66,hIndex:118,pubWeeks:12,semN:0.86,kwN:0.81,topN:0.84,topics:["Ecotoxicology","Aquatic Ecology"],papers:[{title:"Sublethal microplastic exposure alters zebrafish larval behaviour and antioxidant enzymes",year:2025}]},
+    {id:"d4",name:"Acta Ichthyologica et Piscatoria",publisher:"Pensoft",issnL:"0137-1592",homepage:"https://aiep.pensoft.net",tier:"A",hybrid:false,inDoaj:true,apcUsd:0,apcCurrency:"USD",apcSource:"DOAJ Diamond OA ($0)",quartile:"Q3",ifv:"1.2",citedness:1.18,hIndex:39,pubWeeks:14,semN:0.68,kwN:0.62,topN:0.66,topics:["Ichthyology","Aquatic Biology","Diamond OA"],papers:[{title:"Developmental endpoints in fish embryos exposed to particulate pollutants",year:2024}]},
+    {id:"d5",name:"Journal of Aquatic Biodiversity & Notes",publisher:"Society Press",issnL:"2210-8841",homepage:"",tier:"A",hybrid:false,inDoaj:true,apcUsd:0,apcCurrency:"USD",apcSource:"DOAJ Diamond OA ($0)",quartile:"Q4",ifv:"0.6",citedness:0.55,hIndex:18,pubWeeks:16,semN:0.54,kwN:0.50,topN:0.55,topics:["Freshwater Biology","Fisheries"],papers:[{title:"Early life-stage sensitivity of freshwater teleosts to polymer particles",year:2023}]},
+    {id:"d6",name:"Frontiers in Environmental Science",publisher:"Frontiers Media",issnL:"2296-665X",homepage:"https://www.frontiersin.org/journals/environmental-science",apcUrl:"https://www.frontiersin.org/about/fee-policy",tier:"D",hybrid:false,inDoaj:true,apcUsd:3295,apcCurrency:"USD",apcSource:"Frontiers Gold OA (2025/2026)",quartile:"Q2",ifv:"3.3",citedness:3.65,hIndex:94,pubWeeks:13,semN:0.88,kwN:0.85,topN:0.86,topics:["Environmental Science","Gold OA","Microplastics"],papers:[{title:"Transcriptomic disruption in Danio rerio embryos exposed to weathered microplastics",year:2025}]},
+    {id:"d7",name:"Scientific Reports",publisher:"Nature Portfolio",issnL:"2045-2322",homepage:"https://www.nature.com/srep/",apcUrl:"https://www.nature.com/srep/about/open-access-funding-and-payment",tier:"D",hybrid:false,inDoaj:true,apcUsd:2590,apcCurrency:"USD",apcSource:"Nature Portfolio Gold OA (2025/2026)",quartile:"Q1",ifv:"3.8",citedness:4.12,hIndex:315,pubWeeks:15,semN:0.90,kwN:0.86,topN:0.85,topics:["Multidisciplinary","Toxicology","Gold OA"],papers:[{title:"Behavioral and oxidative stress profiling of polystyrene nanoplastics in zebrafish larvae",year:2025}]},
+    {id:"d8",name:"PLOS ONE",publisher:"PLOS",issnL:"1932-6203",homepage:"https://journals.plos.org/plosone/",apcUrl:"https://plos.org/publish/fees/",tier:"D",hybrid:false,inDoaj:true,apcUsd:2382,apcCurrency:"USD",apcSource:"PLOS Gold OA (2025/2026)",quartile:"Q1",ifv:"2.9",citedness:3.18,hIndex:435,pubWeeks:18,semN:0.82,kwN:0.80,topN:0.79,topics:["Multidisciplinary","Biology","Gold OA"],papers:[{title:"Developmental neurotoxicity of polymer leachates in early-stage teleost embryos",year:2024}]}
+  ];
+  state.excluded=[];
+  switchPage("finder");
+  renderAll();
+  toast(state.lang==="zh"?"已載入示範資料（含最新 OA APC 費用）":"Demo loaded with updated OA APC fees");
+}
+
+/* ============ API ENDPOINTS TUTORIAL PAGE ============ */
+var ENDPOINTS_DOC=[
+  {
+    id:"oa-works",
+    method:"GET",
+    name:{zh:"1. OpenAlex Works — 語意論文檢索",en:"1. OpenAlex Works — Semantic Literature Search"},
+    role:{zh:"主要檢索引擎",en:"Primary Search Engine"},
+    url:"https://api.openalex.org/works?search.semantic={title+abstract}&filter=publication_year:>{year-1},type:article&per-page=50&select=id,title,publication_year,relevance_score,primary_location,topics,doi",
+    testUrl:function(){return oaUrl("https://api.openalex.org/works?search=zebrafish+microplastics&filter=type:article&per-page=2&select=id,title,publication_year,primary_location")},
+    desc:{
+      zh:"將使用者輸入的「論文題名＋摘要」送往 OpenAlex 語意檢索端點，找出最相似的 50 篇已發表期刊論文，並反推這些論文所發表的候選期刊與主題向量（Topics）。",
+      en:"Sends the manuscript title and abstract to OpenAlex semantic search to retrieve the 50 most similar published articles, extracting candidate journals and topic vectors."
+    },
+    auth:{zh:"選填 api_key（可提升每日語意檢索額度）",en:"Optional api_key (increases daily semantic search quota)"},
+    params:[
+      ["search.semantic","string","Encoded title + abstract (up to 1,400 chars)"],
+      ["filter","string","publication_year:>2020,type:article"],
+      ["per-page","number","50 results per query"],
+      ["select","string","Restricts payload to id, title, primary_location, topics, doi"]
+    ],
+    sampleJson:`{
+  "results": [{
+    "id": "https://openalex.org/W4391234567",
+    "title": "Polystyrene microplastics induce neurodevelopmental toxicity...",
+    "publication_year": 2025,
+    "relevance_score": 0.91,
+    "primary_location": {
+      "source": { "id": "https://openalex.org/S86852077", "issn_l": "0048-9697", "display_name": "Science of the Total Environment" }
+    }
+  }]
+}`
+  },
+  {
+    id:"oa-sources",
+    method:"GET",
+    name:{zh:"2. OpenAlex Sources — 期刊指標與 APC 費用查詢",en:"2. OpenAlex Sources — Journal Metrics & APC Fees"},
+    role:{zh:"APC 費用與影響力",en:"APC Fees & Impact Proxy"},
+    url:"https://api.openalex.org/sources?filter=openalex_id:{S1|S2|...}&per-page=50  |  ?filter=issn:{ISSN1|ISSN2}",
+    testUrl:function(){return oaUrl("https://api.openalex.org/sources?filter=issn:2045-2322|2190-4286&per-page=2")},
+    desc:{
+      zh:"批次查詢候選期刊的詳細詮釋資料：包含官方 Open Access 狀態 (is_oa)、最新美元版面費 (apc_usd) 與多幣別清單 (apc_prices)、2 年平均引用次數 (2yr_mean_citedness)、h-index 及是否疑似劫持期刊 (is_suspected_hijacked)。",
+      en:"Batch-fetches journal metadata including Open Access status (is_oa), APC fees in USD (apc_usd) and local currencies (apc_prices), 2-year mean citedness, h-index, and hijacked journal flags."
+    },
+    auth:{zh:"選填 api_key（每批最多 40–50 筆 ISSN / ID）",en:"Optional api_key (batches 40–50 ISSNs/IDs per request)"},
+    params:[
+      ["filter=openalex_id:...","string","Pipe-separated OpenAlex Source IDs (e.g. S86852077|S196734849)"],
+      ["filter=issn:...","string","Pipe-separated ISSNs used when enriching fallback results"],
+      ["per-page","number","Up to 100 source records per batch"]
+    ],
+    sampleJson:`{
+  "results": [{
+    "display_name": "Scientific Reports",
+    "issn_l": "2045-2322",
+    "is_oa": true,
+    "apc_usd": 2590,
+    "apc_prices": [{ "price": 2590, "currency": "USD" }],
+    "summary_stats": { "2yr_mean_citedness": 4.12, "h_index": 315 },
+    "is_suspected_hijacked": false
+  }]
+}`
+  },
+  {
+    id:"doaj-api",
+    method:"GET",
+    name:{zh:"3. DOAJ API — 鑽石 OA 驗證與官方 APC 查詢",en:"3. DOAJ API — Diamond OA & Official APC Verification"},
+    role:{zh:"免 APC 權威資料庫",en:"Authoritative OA & APC Registry"},
+    url:"https://doaj.org/api/search/journals/issn:{ISSN1} OR issn:{ISSN2}?page=1&pageSize=100",
+    testUrl:function(){return "https://doaj.org/api/search/journals/issn:2190-4286%20OR%20issn:2045-2322?page=1&pageSize=2"},
+    desc:{
+      zh:"查詢 Directory of Open Access Journals (DOAJ) 公開 API。當 bibjson.apc.has_apc === false 時，標記為「A 級鑽石開放取用 ($0)」；若為付費 OA，則擷取最高 APC 金額 (apc.max[0].price)、幣別、APC 政策網址及平均刊登週數 (publication_time_weeks)。",
+      en:"Queries the public DOAJ registry. Confirms Tier A Diamond OA ($0) when bibjson.apc.has_apc === false, or extracts max APC amount, currency, official APC policy URL, and publication_time_weeks."
+    },
+    auth:{zh:"完全免費，無需 API Key",en:"100% Free — No API key required"},
+    params:[
+      ["{query}","path","Keyword search or Lucene ISSN query (issn:2190-4286 OR issn:...)"],
+      ["page","number","Pagination index (default 1)"],
+      ["pageSize","number","20 for keyword search, 100 for ISSN batch lookup"]
+    ],
+    sampleJson:`{
+  "results": [{
+    "bibjson": {
+      "title": "Beilstein Journal of Nanotechnology",
+      "apc": { "has_apc": false, "max": [], "url": "https://www.beilstein-journals.org/bjnano/about" },
+      "publication_time_weeks": 11
+    }
+  }]
+}`
+  },
+  {
+    id:"europe-pmc",
+    method:"GET",
+    name:{zh:"4. Europe PMC REST API — 免費生醫文獻備援檢索",en:"4. Europe PMC REST API — Free Fallback Search"},
+    role:{zh:"自動備援引擎 #1",en:"Automatic Fallback #1"},
+    url:"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE_ABS:\"{kw1}\" OR ...)&format=json&pageSize=45&resultType=lite",
+    testUrl:function(){return "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS:%22zebrafish%22&format=json&pageSize=2&resultType=lite"},
+    desc:{
+      zh:"當 OpenAlex 語意檢索達到配額上限或無回傳時，系統自動啟用 Europe PMC 免費檢索，以自動萃取的關鍵詞比對題名與摘要，並搭配 FIRST_PDATE 年份過濾。",
+      en:"Automatically triggered when OpenAlex semantic search is unavailable or hits quota. Matches extracted keyphrases against TITLE_ABS with publication year filtering."
+    },
+    auth:{zh:"完全免費，無需 API Key",en:"100% Free — No API key required"},
+    params:[
+      ["query","string","Boolean TITLE_ABS query + optional FIRST_PDATE:[YYYY-01-01 TO 3000-01-01]"],
+      ["format","string","json"],
+      ["resultType","string","lite (fast minimal payload containing journalTitle & journalIssn)"]
+    ],
+    sampleJson:`{
+  "resultList": {
+    "result": [{
+      "title": "Sublethal microplastic exposure alters zebrafish larval behaviour...",
+      "journalTitle": "Ecotoxicology",
+      "journalIssn": "0963-9292",
+      "pubYear": "2025"
+    }]
+  }
+}`
+  },
+  {
+    id:"crossref-api",
+    method:"GET",
+    name:{zh:"5. Crossref Works API — 跨領域書目備援檢索",en:"5. Crossref Works API — Multidisciplinary Fallback"},
+    role:{zh:"自動備援引擎 #2",en:"Automatic Fallback #2"},
+    url:"https://api.crossref.org/works?query.bibliographic={title+keywords}&filter=type:journal-article,from-pub-date:{yr}-01-01&rows=45&select=title,container-title,ISSN,published,DOI,score,subject",
+    testUrl:function(){return "https://api.crossref.org/works?query.bibliographic=zebrafish+microplastics&filter=type:journal-article&rows=2&select=title,container-title,ISSN"},
+    desc:{
+      zh:"與 Europe PMC 平行執行的跨領域書目備援端點（涵蓋工程、社會科學、材料與自然科學），補齊非生醫期刊清單並由 ISSN 串接 DOAJ 與 OpenAlex APC 費用。",
+      en:"Runs in parallel with Europe PMC during fallback to cover engineering, social sciences, and physical sciences journals, then enriches via DOAJ and OpenAlex."
+    },
+    auth:{zh:"完全免費，無需 API Key",en:"100% Free — No API key required"},
+    params:[
+      ["query.bibliographic","string","Title + top extracted keywords (up to 250 chars)"],
+      ["filter","string","type:journal-article,from-pub-date:2021-01-01"],
+      ["select","string","title,container-title,ISSN,published,DOI,score,subject"]
+    ],
+    sampleJson:`{
+  "message": {
+    "items": [{
+      "container-title": ["Science of the Total Environment"],
+      "ISSN": ["0048-9697"],
+      "title": ["Polystyrene microplastics and leachate additives..."]
+    }]
+  }
+}`
+  },
+  {
+    id:"gemini-verify",
+    method:"POST",
+    name:{zh:"6. Gemini API (Google Search Grounding) — 官方 JIF / Q1–Q4 / APC 即時查證",en:"6. Gemini API (Search Grounding) — Official JIF / Quartile / APC Check"},
+    role:{zh:"AI 即時查證（選配）",en:"Optional AI Verification"},
+    url:"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={API_KEY}",
+    testUrl:null,
+    desc:{
+      zh:"在期刊詳情抽屜中點擊「Gemini 查證」時呼叫。啟用 Google Search Grounding 即時檢索該期刊最新年度的官方 JCR Impact Factor、Q1–Q4 分區以及期刊官網最新公布的 APC 費用（USD），並以結構化 JSON 回填。",
+      en:"Invoked from the Journal Detail Drawer. Uses Google Search grounding to look up the latest official JCR Impact Factor, Q1–Q4 quartile, and current publisher APC fee in USD."
+    },
+    auth:{zh:"需於「API / 診斷」設定 Gemini API Key",en:"Requires user Gemini API Key in API / Diagnostics"},
+    params:[
+      ["contents","JSON body","Prompt with journal name & ISSN requesting strict JSON output"],
+      ["tools","JSON body","[{ \"google_search\": {} }] for live web grounding"],
+      ["key","query","User-supplied Gemini API Key"]
+    ],
+    sampleJson:`// Expected grounded JSON response
+{
+  "impactFactor": 3.8,
+  "quartile": "Q1",
+  "apcUsd": 2590,
+  "apcNote": "$2,590 Gold OA",
+  "source": "JCR 2025 & Nature Portfolio APC list"
+}`
+  }
+];
+
+function renderTutorial(){
+  var zh=state.lang==="zh";
+  var pipeSteps=zh?[
+    ["1","關鍵詞萃取","本地端 TF / 雙詞片語萃取，無需伺服器。"],
+    ["2","平行文獻檢索","OpenAlex 語意檢索 + DOAJ；失敗時自動切換 Europe PMC + Crossref。"],
+    ["3","期刊與 APC 補齊","依 ISSN 批次查詢 OpenAlex Sources 與 DOAJ，取得最新 APC 費用。"],
+    ["4","分區與等級分類","依 Scimago CSV / 手動 / Gemini / 引用代理決定 Q1–Q4 與 A–D 等級。"],
+    ["5","加權評分排序","融合主題契合度 (65%)、影響力 (25%)、刊登速度 (10%) 與 APC 排序。"]
+  ]:[
+    ["1","Keyphrase Extraction","Local client-side unigram/bigram extraction with synonym expansion."],
+    ["2","Parallel Paper Search","OpenAlex Semantic + DOAJ in parallel; auto-fallback to Europe PMC + Crossref."],
+    ["3","APC & Source Enrichment","Batch ISSN lookups against OpenAlex Sources & DOAJ for exact APC fees."],
+    ["4","Quartile & Tier Logic","Resolves Q1–Q4 (Manual/Scimago/Gemini/Citedness) & APC Tier A–D."],
+    ["5","Scoring & Ranking","Combines Topic Fit (65%), Impact Proxy (25%), Speed (10%), and APC sorting."]
+  ];
+
+  var html='<div class="tut-hero">'
+    +'<div>'
+      +'<h1>'+(zh?"JournalMatch Pro — API 端點架構與 APC 費用資料管線教學":"JournalMatch Pro — API Endpoints & APC Data Pipeline Tutorial")+'</h1>'
+      +'<p>'+(zh?"本頁完整列出系統串接的所有公開學術 API 端點、查詢參數、回傳欄位，以及 Open Access 期刊 APC 費用與 Q1–Q4 分區的即時計算邏輯。您也可以直接點擊「即時測試」驗證各端點回應。":"Complete technical guide to every academic API endpoint used by JournalMatch Pro, including query parameters, extracted JSON fields, APC fee classification, and live endpoint ping testing.")+'</p>'
+    +'</div>'
+    +'<button type="button" class="btn primary" id="backToFinderBtn">'+(zh?"← 返回期刊比對器":"← Back to Journal Finder")+'</button>'
+  +'</div>';
+
+  // Pipeline steps
+  html+='<div class="pipeline-grid">'+pipeSteps.map(function(s){
+    return '<div class="pipe-step"><div class="pipe-num">'+s[0]+'</div><h4>'+esc(s[1])+'</h4><p>'+esc(s[2])+'</p></div>';
+  }).join("")+'</div>';
+
+  // APC Classification Rules Summary Card
+  html+='<div class="ep-card" style="border-left:4px solid var(--accent)">'
+    +'<div class="ep-header"><h3 class="ep-name">'+(zh?"Open Access 期刊 APC 費用分級規則 (Tier A – D)":"Open Access APC Fee Classification Rules (Tier A – D)")+'</h3></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:.82rem">'
+      +'<div style="background:var(--q1bg);padding:10px 12px;border-radius:9px"><strong style="color:var(--q1)">Tier A · Diamond OA ($0)</strong><div class="small" style="margin-top:3px">'+(zh?"DOAJ 明確標記 has_apc = false，作者與讀者皆免費。":"Confirmed by DOAJ has_apc = false. $0 fee.")+'</div></div>'
+      +'<div style="background:var(--warnbg);padding:10px 12px;border-radius:9px"><strong style="color:var(--warn)">Tier B · Subscription / Hybrid</strong><div class="small" style="margin-top:3px">'+(zh?"傳統訂閱路徑 $0 免付費；同時顯示選配 OA 之 APC 費用供參考。":"$0 via subscription route; optional Hybrid OA APC displayed.")+'</div></div>'
+      +'<div style="background:var(--surface2);padding:10px 12px;border-radius:9px"><strong>Tier C · Unverified</strong><div class="small" style="margin-top:3px">'+(zh?"DOAJ 與 OpenAlex 皆無明確 APC 紀錄，建議點擊官網確認或手動更新。":"No explicit APC record found; verify on publisher site or edit manually.")+'</div></div>'
+      +'<div style="background:var(--dangerbg);padding:10px 12px;border-radius:9px"><strong style="color:var(--danger)">Tier D · Paid Gold OA</strong><div class="small" style="margin-top:3px">'+(zh?"完全開放取用且需繳交 APC（取自 DOAJ / OpenAlex apc_usd）。切換至「含付費 OA」即可顯示並比較費用。":"Full Open Access with mandatory APC (from DOAJ / OpenAlex apc_usd). Viewable in 'All incl. Paid OA' mode.")+'</div></div>'
+    +'</div>'
+  +'</div>';
+
+  // Endpoint Cards
+  ENDPOINTS_DOC.forEach(function(ep){
+    var methodCls=ep.method==="POST"?"method-POST":"method-GET";
+    html+='<article class="ep-card">'
+      +'<div class="ep-header">'
+        +'<div class="ep-title-row">'
+          +'<span class="method-badge '+methodCls+'">'+ep.method+'</span>'
+          +'<h3 class="ep-name">'+esc(ep.name[state.lang])+'</h3>'
+          +'<span class="ep-role">'+esc(ep.role[state.lang])+'</span>'
+        +'</div>'
+        +'<div style="display:flex;gap:6px">'
+          +'<button type="button" class="btn small" data-copy-ep="'+esc(ep.url)+'">'+(zh?"複製端點":"Copy URL")+'</button>'
+          +(ep.testUrl?'<button type="button" class="btn small primary" data-test-ep="'+ep.id+'">'+(zh?"▶ 即時測試":"▶ Live Ping")+'</button>':'')
+        +'</div>'
+      +'</div>'
+      +'<p style="margin:0 0 10px;font-size:.86rem;color:var(--muted)">'+esc(ep.desc[state.lang])+'</p>'
+      +'<div class="code-url-box"><code>'+esc(ep.url)+'</code></div>'
+      +'<div class="small" style="margin-bottom:12px"><strong>'+(zh?"驗證與額度：":"Auth & Quota: ")+'</strong>'+esc(ep.auth[state.lang])+'</div>'
+      +'<div class="ep-grid">'
+        +'<div>'
+          +'<div class="small" style="font-weight:700;margin-bottom:6px">'+(zh?"主要參數 / 欄位":"Key Parameters")+'</div>'
+          +'<table class="param-table"><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody>'
+          +ep.params.map(function(p){return '<tr><td><code>'+esc(p[0])+'</code></td><td>'+esc(p[1])+'</td><td>'+esc(p[2])+'</td></tr>'}).join("")
+          +'</tbody></table>'
+        +'</div>'
+        +'<div>'
+          +'<div class="small" style="font-weight:700;margin-bottom:6px">'+(zh?"關鍵回傳 JSON 結構":"Key Response Fields")+'</div>'
+          +'<div class="json-box">'+esc(ep.sampleJson)+'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div id="test-out-'+ep.id+'" class="ep-test-out hidden"></div>'
+    +'</article>';
+  });
+
+  var page=$("tutorialPage");
+  page.innerHTML=html;
+
+  $("backToFinderBtn").addEventListener("click",function(){switchPage("finder")});
+  page.querySelectorAll("[data-copy-ep]").forEach(function(b){
+    b.addEventListener("click",function(){copyText(b.getAttribute("data-copy-ep"))});
+  });
+  page.querySelectorAll("[data-test-ep]").forEach(function(b){
+    b.addEventListener("click",async function(){
+      var id=b.getAttribute("data-test-ep");
+      var ep=ENDPOINTS_DOC.filter(function(x){return x.id===id})[0];
+      if(!ep||!ep.testUrl)return;
+      var out=$("test-out-"+id);
+      out.classList.remove("hidden");
+      out.textContent="Sending live GET request...";
+      var t0=Date.now();
+      try{
+        var data=await fetchRetry(ep.testUrl(),{label:"Tutorial Ping "+id,timeout:10000});
+        var ms=Date.now()-t0;
+        var preview=JSON.stringify(data,null,2).slice(0,550);
+        out.textContent="HTTP 200 OK · "+ms+"ms\n"+preview+(preview.length>=550?"\n...":"");
+      }catch(e){
+        out.textContent="Request failed ("+(Date.now()-t0)+"ms): "+(e.message||"Network/CORS error");
+      }
+    });
+  });
+}
+
+function switchPage(pageName){
+  state.page=pageName;
+  $("finderPage").classList.toggle("hidden",pageName!=="finder");
+  $("tutorialPage").classList.toggle("hidden",pageName!=="tutorial");
+  $("navFinder").classList.toggle("on",pageName==="finder");
+  $("navTutorial").classList.toggle("on",pageName==="tutorial");
+  if(pageName==="tutorial")renderTutorial();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============ INIT & EVENTS ============ */
+function applyLang(){
+  store.set("jmz_lang",state.lang);
+  document.documentElement.lang=state.lang==="zh"?"zh-Hant":"en";
+  $("langZh").classList.toggle("on",state.lang==="zh");
+  $("langEn").classList.toggle("on",state.lang==="en");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");if(I18N[state.lang][k])el.textContent=I18N[state.lang][k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-ph");if(I18N[state.lang][k])el.setAttribute("placeholder",I18N[state.lang][k]);
+  });
+  updateSjrStatus();
+  if(state.hasSearched)renderAll();
+  if(state.page==="tutorial")renderTutorial();
+}
+
+function init(){
+  $("langZh").addEventListener("click",function(){state.lang="zh";applyLang()});
+  $("langEn").addEventListener("click",function(){state.lang="en";applyLang()});
+
+  $("navFinder").addEventListener("click",function(){switchPage("finder")});
+  $("navTutorial").addEventListener("click",function(){switchPage("tutorial")});
+  $("heroTutorialBtn").addEventListener("click",function(){switchPage("tutorial")});
+
+  ["mTitle","mAbstract"].forEach(function(id){
+    $(id).addEventListener("input",function(){clearTimeout(state.kwPending);state.kwPending=setTimeout(function(){state.kwPending=null;refreshExtraction()},250)});
+  });
+  $("mAbstract").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runSearch()}});
+
+  function loadSampleText(){
+    $("mTitle").value="Polystyrene microplastics and leachate additives induce neurodevelopmental toxicity in zebrafish (Danio rerio) embryos";
+    $("mAbstract").value="Microplastics and nanoplastics are increasingly detected in freshwater and marine ecosystems, yet their sublethal impacts on aquatic organisms remain poorly understood. We exposed zebrafish (Danio rerio) embryos and larvae to environmentally relevant concentrations of polystyrene microplastics and leachate additives for 96 hours. Behavioral tracking, oxidative stress biomarkers (SOD, CAT, MDA), and RNA-seq transcriptomic profiling revealed neurodevelopmental delays, mitochondrial dysfunction, and dysregulation of xenobiotic metabolism pathways.";
+    refreshExtraction();
+  }
+  $("sampleBtn").addEventListener("click",loadSampleText);
+  $("heroSampleBtn").addEventListener("click",function(){loadSampleText();runSearch(false)});
+  $("clearBtn").addEventListener("click",function(){$("mTitle").value="";$("mAbstract").value="";state.keywords=[];renderKw();refreshExtraction()});
+
+  $("sjrFile").addEventListener("change",function(){if(this.files[0])importSjr(this.files[0])});
+
+  $("qPills").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("qPills").querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      state.qFilter=b.getAttribute("data-q");
+      if(state.candidates.length)renderAll();
+    });
+  });
+
+  $("apcSeg").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("apcSeg").querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      state.apcMode=b.getAttribute("data-mode");
+      if(state.candidates.length)renderAll();
+    });
+  });
+
+  $("sortBy").addEventListener("change",function(){
+    state.sortBy=$("sortBy").value;
+    state.sortDir="desc";
+    if(state.candidates.length)renderAll();
+  });
+  $("sortDirBtn").addEventListener("click",function(){
+    state.sortDir=(state.sortDir==="desc"?"asc":"desc");
+    if(state.candidates.length)renderAll();
+  });
+
+  ["precSlider","mustIn","exclTerms"].forEach(function(id){
+    $(id).addEventListener("input",function(){if(state.candidates.length)renderAll()});
+  });
+
+  $("viewTabs").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("viewTabs").querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      state.view=b.getAttribute("data-view");
+      renderAll();
+    });
+  });
+
+  $("searchBtn").addEventListener("click",function(){runSearch(false)});
+  $("demoBtn").addEventListener("click",loadDemo);
+  $("showExcludedBtn").addEventListener("click",function(){state.showExcluded=!state.showExcluded;renderAll()});
+
+  $("csvBtn").addEventListener("click",function(){
+    var rows=[["Rank","Journal","Publisher","ISSN","Quartile","APC_Tier","APC_Fee","APC_USD","Score","Fit","2yr_Citedness"]];
+    scoreCandidates().forEach(function(j,i){
+      var apc=j.apcInfo||resolveApc(j);
+      rows.push([i+1,j.name,j.publisher||"",j.issnL||"",j.qInfo.q,j.tier,apc.raw,apc.usd!=null?apc.usd:"",Math.round(j.total*100),Math.round(j.fit*100)+"%",j.citedness?j.citedness.toFixed(2):""]);
+    });
+    var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="journalmatch-apc-q1-q4.csv";a.click();
+  });
+
+  $("closeDrawer").addEventListener("click",function(){$("drawer").classList.remove("show")});
+  $("drawer").addEventListener("click",function(e){if(e.target===$("drawer"))$("drawer").classList.remove("show")});
+  $("closeCover").addEventListener("click",function(){$("coverModal").classList.remove("show")});
+  $("coverJournal").addEventListener("change",genCover);
+  $("coverLang").addEventListener("change",genCover);
+  $("copyCover").addEventListener("click",function(){copyText($("coverText").value)});
+  $("dlCover").addEventListener("click",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("coverText").value],{type:"text/markdown"}));a.download="cover-letter.md";a.click()});
+
+  $("settingsModalBtn").addEventListener("click",function(){$("apiModal").classList.add("show")});
+  $("closeApiModal").addEventListener("click",function(){$("apiModal").classList.remove("show")});
+  $("oaKey").value=state.oaKey;$("gemKey").value=state.gemKey;
+  $("saveOa").addEventListener("click",function(){state.oaKey=$("oaKey").value.trim();store.set("jmz_oa_key",state.oaKey);toast(t("saved"))});
+  $("saveGem").addEventListener("click",function(){state.gemKey=$("gemKey").value.trim();store.set("jmz_gem",state.gemKey);toast(t("saved"))});
+  $("clearCacheBtn").addEventListener("click",function(){Object.keys(localStorage).filter(function(k){return k.indexOf("jmz3_")===0||k.indexOf("jmz4_")===0}).forEach(function(k){localStorage.removeItem(k)});toast("Cache cleared")});
+  $("selfTestBtn").addEventListener("click",async function(){
+    $("selfTestOut").textContent="Testing APIs in parallel...";
+    var res=await Promise.all([
+      fetchRetry("https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=zebrafish&format=json&pageSize=1&resultType=lite",{label:"EuropePMC"}).then(function(){return"✓ Europe PMC"}).catch(function(){return"✗ Europe PMC"}),
+      fetchRetry("https://doaj.org/api/search/journals/issn:2045-2322?pageSize=1",{label:"DOAJ"}).then(function(){return"✓ DOAJ"}).catch(function(){return"✗ DOAJ"}),
+      fetchRetry(oaUrl("https://api.openalex.org/works?search=zebrafish&per-page=1"),{label:"OpenAlex"}).then(function(){return"✓ OpenAlex"}).catch(function(){return"✗ OpenAlex (Fallback ready)"})
+    ]);
+    $("selfTestOut").textContent=res.join("  |  ");
+  });
+
+  applyLang();
+}
+init();
+</script>
+</body>
+</html>
