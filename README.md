@@ -4,9 +4,9 @@ A free, client-side web app that helps researchers match their manuscript to Zer
 
 ## Live Demo
 
-Hosted on GitHub Pages: https://YOUR_USERNAME.github.io/journalmatch-pro/
+Hosted on GitHub Pages: https://yousaf2018.github.io/journalmatch-pro/
 
-*(Replace `YOUR_USERNAME` with your GitHub username after enabling Pages.)*
+*(Replace `yousaf2018` with your GitHub username if you fork this repo.)*
 
 ## Features
 
@@ -37,7 +37,7 @@ Just open `journalmatch_pro_zero_apc_oa_fees_api_tutorial.html` in any modern br
 2. Push this repository:
 
    ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/journalmatch-pro.git
+   git remote add origin https://github.com/yousaf2018/journalmatch-pro.git
    git branch -M main
    git push -u origin main
    ```
@@ -45,12 +45,22 @@ Just open `journalmatch_pro_zero_apc_oa_fees_api_tutorial.html` in any modern br
 3. In the GitHub repo → **Settings** → **Pages**.
 4. Under **Build and deployment** → **Source**, select **Deploy from a branch**.
 5. Choose branch `main` and folder `/ (root)`, then click **Save**.
-6. Your app will be live at `https://YOUR_USERNAME.github.io/journalmatch-pro/`.
+6. Your app will be live at `https://yousaf2018.github.io/journalmatch-pro/`.
 
 ## SEO
 
-The HTML includes meta description, keywords, Open Graph, and Twitter Card tags for search engine indexing. Update `YOUR_USERNAME` in the `<link rel="canonical">` and `og:url` tags to match your GitHub Pages URL.
+The HTML includes meta description, keywords, Open Graph, and Twitter Card tags for search engine indexing. Update `yousaf2018` in the `<link rel="canonical">` and `og:url` tags to match your GitHub Pages URL.
 
 ## License
 
 MIT License
+
+## Acknowledgements
+
+This application was developed in the **[Laboratory of Professor Chung-Der Hsiao](https://cdhsiao.weebly.com/pi-cv.html)** in collaboration with **Chung Yuan Christian University, Taiwan 🇹🇼**. Special credit and sincere gratitude are extended to **Professor Hsiao**, who shared his extensive research experience in biology and multiple domains, providing invaluable guidance and supervision throughout the development of this application.
+
+<p align="center">
+  <a href="https://www.cycu.edu.tw/">
+    <img src="https://raw.githubusercontent.com/yousaf2018/EthoGrid/main/images/cycu.jpg" alt="Chung Yuan Christian University Logo" width="250">
+  </a>
+</p>
